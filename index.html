@@ -278,7 +278,7 @@
   .auth-tab.active { background:rgba(59,130,246,0.25); border-color:#3b82f6; color:#fff; }
   .auth-error { color:#ef4444; font-size:12px; text-align:center; margin-top:10px; min-height:16px; }
 
-  /* ============ CRITICAL: White background outside Iraq ============ */
+  /* ============ WHITE BACKGROUND OUTSIDE IRAQ ============ */
   .leaflet-container { background:#ffffff !important; }
   .leaflet-tile-pane { filter:brightness(0.85) contrast(1.1) hue-rotate(180deg) invert(0.05); }
   .leaflet-tile-pane.dark-off { filter:none; }
@@ -286,7 +286,7 @@
   .leaflet-control-zoom a { background:rgba(15,23,42,0.95) !important; color:#3b82f6 !important; border-color:rgba(59,130,246,0.3) !important; }
   .leaflet-routing-container { display:none !important; }
 
-  /* ============ LIVE MARKER STYLES ============ */
+  /* ============ LIVE MARKER ============ */
   .live-marker {
     position:relative;
     width:44px; height:44px;
@@ -367,10 +367,7 @@
   .live-marker.moving .mode-badge { opacity:1; }
 
   /* ============ OFFLINE FRIEND DOT ============ */
-  .offline-friend-dot {
-    position:relative;
-    width:22px; height:22px;
-  }
+  .offline-friend-dot { position:relative; width:22px; height:22px; }
   .offline-friend-dot .ring {
     position:absolute; inset:0;
     border-radius:50%;
@@ -381,28 +378,15 @@
     font-size:9px; font-weight:700; color:#fff;
   }
   .offline-friend-dot .ring::after {
-    content:'';
-    position:absolute;
-    width:100%; height:100%;
-    border-radius:50%;
-    border:2px solid var(--dot-color, #64748b);
-    opacity:0.4;
-    animation:pulse 2.5s infinite;
+    content:''; position:absolute; width:100%; height:100%;
+    border-radius:50%; border:2px solid var(--dot-color, #64748b);
+    opacity:0.4; animation:pulse 2.5s infinite;
   }
 
-  /* ============ Popup Enhancements ============ */
-  .popup-card {
-    min-width:210px;
-    font-family:'Segoe UI', Tahoma, sans-serif;
-  }
-  .popup-card .popup-name {
-    font-weight:700; font-size:14px; margin-bottom:6px;
-    color:#0f172a;
-  }
-  .popup-card .popup-row {
-    display:flex; align-items:center; gap:6px;
-    font-size:11px; color:#475569; margin-bottom:4px;
-  }
+  /* ============ POPUP ============ */
+  .popup-card { min-width:210px; font-family:'Segoe UI', Tahoma, sans-serif; direction:rtl; text-align:right; }
+  .popup-card .popup-name { font-weight:700; font-size:14px; margin-bottom:6px; color:#0f172a; }
+  .popup-card .popup-row { display:flex; align-items:center; gap:6px; font-size:11px; color:#475569; margin-bottom:4px; }
   .popup-card .popup-row svg { width:12px; height:12px; }
   .popup-card .popup-status {
     display:inline-flex; align-items:center; gap:5px;
@@ -420,10 +404,7 @@
     font-family:inherit;
   }
   .popup-card .popup-btn:hover { background:#2563eb; }
-  .popup-card .last-seen-time {
-    font-size:10px; color:#64748b; margin-top:4px;
-    padding-top:6px; border-top:1px dashed #e2e8f0;
-  }
+  .popup-card .last-seen-time { font-size:10px; color:#64748b; margin-top:4px; padding-top:6px; border-top:1px dashed #e2e8f0; }
 
   @media (max-width:768px) {
     .sidebar { width:280px; }
@@ -434,10 +415,7 @@
     .stats-bar { display:none; }
   }
   .hidden { display:none !important; }
-  .spinner {
-    width:16px; height:16px; border:2px solid rgba(255,255,255,0.3);
-    border-top-color:#fff; border-radius:50%; animation:spin 0.8s linear infinite;
-  }
+  .spinner { width:16px; height:16px; border:2px solid rgba(255,255,255,0.3); border-top-color:#fff; border-radius:50%; animation:spin 0.8s linear infinite; }
   @keyframes spin { to { transform:rotate(360deg); } }
 </style>
 </head>
@@ -446,138 +424,40 @@
 <!-- ==================== COLORED SVG ICONS ==================== -->
 <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
   <defs>
-    <symbol id="i-pin" viewBox="0 0 24 24">
-      <path fill="#ef4444" d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/>
-      <circle cx="12" cy="10" r="2.5" fill="#fff"/>
-    </symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24">
-      <path d="M12 5v14M5 12h14" stroke="#22c55e" stroke-width="3" stroke-linecap="round" fill="none"/>
-    </symbol>
-    <symbol id="i-search" viewBox="0 0 24 24">
-      <circle cx="11" cy="11" r="7" stroke="#3b82f6" stroke-width="2.5" fill="none"/>
-      <path d="m20 20-3.5-3.5" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-route" viewBox="0 0 24 24">
-      <circle cx="6" cy="19" r="2.5" fill="#22c55e"/>
-      <circle cx="18" cy="5" r="2.5" fill="#ef4444"/>
-      <path d="M8.5 19h6a4 4 0 0 0 0-8h-5a4 4 0 0 1 0-8H15" stroke="#06b6d4" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-x" viewBox="0 0 24 24">
-      <path d="M6 6l12 12M18 6L6 18" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-trash" viewBox="0 0 24 24">
-      <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" stroke="#ef4444" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="i-volume" viewBox="0 0 24 24">
-      <path d="M11 5 6 9H3v6h3l5 4V5z" fill="#22c55e"/>
-      <path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a9 9 0 0 1 0 12" stroke="#22c55e" stroke-width="2" fill="none" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-mute" viewBox="0 0 24 24">
-      <path d="M11 5 6 9H3v6h3l5 4V5z" fill="#64748b"/>
-      <path d="M22 9l-5 6M17 9l5 6" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-target" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="8" stroke="#3b82f6" stroke-width="2" fill="none"/>
-      <circle cx="12" cy="12" r="4" stroke="#3b82f6" stroke-width="2" fill="none"/>
-      <circle cx="12" cy="12" r="1.5" fill="#ef4444"/>
-      <path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-map" viewBox="0 0 24 24">
-      <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" stroke="#3b82f6" stroke-width="2" fill="rgba(59,130,246,0.15)" stroke-linejoin="round"/>
-      <path d="M9 4v14M15 6v14" stroke="#3b82f6" stroke-width="1.5"/>
-    </symbol>
-    <symbol id="i-ruler" viewBox="0 0 24 24">
-      <path d="M3 17 17 3l4 4L7 21z" fill="rgba(245,158,11,0.2)" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M7 13l2 2M11 9l2 2M15 5l2 2" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-circle" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="9" stroke="#8b5cf6" stroke-width="2" fill="none"/>
-      <circle cx="12" cy="12" r="3" fill="#8b5cf6"/>
-    </symbol>
-    <symbol id="i-camera" viewBox="0 0 24 24">
-      <path d="M4 8h3l1.5-2h7L17 8h3v12H4z" fill="rgba(236,72,153,0.2)" stroke="#ec4899" stroke-width="2" stroke-linejoin="round"/>
-      <circle cx="12" cy="14" r="3.5" stroke="#ec4899" stroke-width="2" fill="rgba(236,72,153,0.3)"/>
-    </symbol>
-    <symbol id="i-fullscreen" viewBox="0 0 24 24">
-      <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="#06b6d4" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="i-logout" viewBox="0 0 24 24">
-      <path d="M15 12H4M10 8l-4 4 4 4M14 4h5v16h-5" stroke="#ef4444" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24">
-      <path d="M4 6h16M4 12h16M4 18h16" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-users" viewBox="0 0 24 24">
-      <circle cx="9" cy="8" r="3.5" fill="#8b5cf6"/>
-      <path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6" fill="#8b5cf6"/>
-      <circle cx="17" cy="9" r="2.5" fill="#a78bfa"/>
-      <path d="M17 14c2.5 0 5 1.5 5 4.5" fill="#a78bfa"/>
-    </symbol>
-    <symbol id="i-radio" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="2" fill="#22c55e"/>
-      <path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.5 5.5a9 9 0 0 0 0 13M18.5 5.5a9 9 0 0 1 0 13" stroke="#22c55e" stroke-width="2" fill="none" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-pause" viewBox="0 0 24 24">
-      <rect x="7" y="5" width="3.5" height="14" rx="1" fill="#f59e0b"/>
-      <rect x="13.5" y="5" width="3.5" height="14" rx="1" fill="#f59e0b"/>
-    </symbol>
-    <symbol id="i-save" viewBox="0 0 24 24">
-      <path d="M5 4h11l3 3v13H5z" fill="rgba(59,130,246,0.2)" stroke="#3b82f6" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M8 4v5h7V4M8 20v-6h8v6" stroke="#3b82f6" stroke-width="1.5" fill="none"/>
-    </symbol>
-    <symbol id="i-satellite" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="3" fill="#8b5cf6"/>
-      <path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="9" fill="rgba(59,130,246,0.15)" stroke="#3b82f6" stroke-width="2"/>
-      <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" stroke="#3b82f6" stroke-width="1.5" fill="none"/>
-    </symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24">
-      <path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z" fill="#f59e0b"/>
-    </symbol>
-    <symbol id="i-mountain" viewBox="0 0 24 24">
-      <path d="m3 19 6-10 4 6 2-3 6 7z" fill="#22c55e"/>
-      <path d="m9 9 2 3-1 1" stroke="#fff" stroke-width="1.5" fill="none"/>
-    </symbol>
-    <symbol id="i-check" viewBox="0 0 24 24">
-      <path d="m5 12 4 4L19 6" stroke="#22c55e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="i-alert" viewBox="0 0 24 24">
-      <path d="M12 3 2 21h20z" fill="#f59e0b"/>
-      <path d="M12 10v5M12 18h.01" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-info" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="9" fill="#3b82f6"/>
-      <path d="M12 11v5M12 8h.01" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="9" stroke="#06b6d4" stroke-width="2" fill="none"/>
-      <path d="M12 7v5l3 2" stroke="#06b6d4" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-foot" viewBox="0 0 24 24">
-      <path d="M7 4c1.5 0 2.5 1.2 2.5 3 0 2.5-1.5 4-1.5 6 0 1 .8 1.8 2 1.8 1.8 0 3-1.3 3-3 0-2.2 1.5-5 3-5 1.5 0 2.5 1.5 2.5 3.5 0 5-3.5 9.7-7 9.7-2.5 0-4-1.8-4-4.5 0-2.5 1-4 1-6C8.5 6 8 4 7 4z" fill="#3b82f6"/>
-    </symbol>
-    <symbol id="i-run" viewBox="0 0 24 24">
-      <circle cx="15" cy="4" r="2" fill="#f59e0b"/>
-      <path d="m6 21 3-6 3 2 1 4M9 15l-2-4 4-3 3 2 3 1M13 8l2-3 3 2" stroke="#f59e0b" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="i-car" viewBox="0 0 24 24">
-      <path d="M5 16v-3l2-5h10l2 5v3" fill="#ef4444"/>
-      <path d="M3 16h18v3h-3v-2H6v2H3z" fill="#ef4444"/>
-      <circle cx="7.5" cy="16" r="1.5" fill="#fff"/>
-      <circle cx="16.5" cy="16" r="1.5" fill="#fff"/>
-    </symbol>
-    <symbol id="i-stand" viewBox="0 0 24 24">
-      <circle cx="12" cy="5" r="2" fill="#22c55e"/>
-      <path d="M12 7v8M8 10h8M9 21l3-6 3 6" stroke="#22c55e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-star" viewBox="0 0 24 24">
-      <path d="m12 3 2.7 5.7 6.3.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.3-.9z" fill="#f59e0b" stroke="#f59e0b" stroke-width="1"/>
-    </symbol>
-    <symbol id="i-zap" viewBox="0 0 24 24">
-      <path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#fbbf24" stroke="#fbbf24" stroke-width="1"/>
-    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="#ef4444" d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5" fill="#fff"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#22c55e" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke="#3b82f6" stroke-width="2.5" fill="none"/><path d="m20 20-3.5-3.5" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5" fill="#22c55e"/><circle cx="18" cy="5" r="2.5" fill="#ef4444"/><path d="M8.5 19h6a4 4 0 0 0 0-8h-5a4 4 0 0 1 0-8H15" stroke="#06b6d4" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" stroke="#ef4444" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="#22c55e"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a9 9 0 0 1 0 12" stroke="#22c55e" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="#64748b"/><path d="M22 9l-5 6M17 9l5 6" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke="#3b82f6" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="4" stroke="#3b82f6" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="1.5" fill="#ef4444"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" stroke="#3b82f6" stroke-width="2" fill="rgba(59,130,246,0.15)" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="#3b82f6" stroke-width="1.5"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21z" fill="rgba(245,158,11,0.2)" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/><path d="M7 13l2 2M11 9l2 2M15 5l2 2" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="#8b5cf6" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="3" fill="#8b5cf6"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v12H4z" fill="rgba(236,72,153,0.2)" stroke="#ec4899" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.5" stroke="#ec4899" stroke-width="2" fill="rgba(236,72,153,0.3)"/></symbol>
+    <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="#06b6d4" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 12H4M10 8l-4 4 4 4M14 4h5v16h-5" stroke="#ef4444" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="#8b5cf6"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6" fill="#8b5cf6"/><circle cx="17" cy="9" r="2.5" fill="#a78bfa"/><path d="M17 14c2.5 0 5 1.5 5 4.5" fill="#a78bfa"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" fill="#22c55e"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.5 5.5a9 9 0 0 0 0 13M18.5 5.5a9 9 0 0 1 0 13" stroke="#22c55e" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.5" height="14" rx="1" fill="#f59e0b"/><rect x="13.5" y="5" width="3.5" height="14" rx="1" fill="#f59e0b"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z" fill="rgba(59,130,246,0.2)" stroke="#3b82f6" stroke-width="2" stroke-linejoin="round"/><path d="M8 4v5h7V4M8 20v-6h8v6" stroke="#3b82f6" stroke-width="1.5" fill="none"/></symbol>
+    <symbol id="i-satellite" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="#8b5cf6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="rgba(59,130,246,0.15)" stroke="#3b82f6" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" stroke="#3b82f6" stroke-width="1.5" fill="none"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z" fill="#f59e0b"/></symbol>
+    <symbol id="i-mountain" viewBox="0 0 24 24"><path d="m3 19 6-10 4 6 2-3 6 7z" fill="#22c55e"/><path d="m9 9 2 3-1 1" stroke="#fff" stroke-width="1.5" fill="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" stroke="#22c55e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 21h20z" fill="#f59e0b"/><path d="M12 10v5M12 18h.01" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#3b82f6"/><path d="M12 11v5M12 8h.01" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="#06b6d4" stroke-width="2" fill="none"/><path d="M12 7v5l3 2" stroke="#06b6d4" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-foot" viewBox="0 0 24 24"><path d="M7 4c1.5 0 2.5 1.2 2.5 3 0 2.5-1.5 4-1.5 6 0 1 .8 1.8 2 1.8 1.8 0 3-1.3 3-3 0-2.2 1.5-5 3-5 1.5 0 2.5 1.5 2.5 3.5 0 5-3.5 9.7-7 9.7-2.5 0-4-1.8-4-4.5 0-2.5 1-4 1-6C8.5 6 8 4 7 4z" fill="#3b82f6"/></symbol>
+    <symbol id="i-run" viewBox="0 0 24 24"><circle cx="15" cy="4" r="2" fill="#f59e0b"/><path d="m6 21 3-6 3 2 1 4M9 15l-2-4 4-3 3 2 3 1M13 8l2-3 3 2" stroke="#f59e0b" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16v-3l2-5h10l2 5v3" fill="#ef4444"/><path d="M3 16h18v3h-3v-2H6v2H3z" fill="#ef4444"/><circle cx="7.5" cy="16" r="1.5" fill="#fff"/><circle cx="16.5" cy="16" r="1.5" fill="#fff"/></symbol>
+    <symbol id="i-stand" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2" fill="#22c55e"/><path d="M12 7v8M8 10h8M9 21l3-6 3 6" stroke="#22c55e" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.7 6.3.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.3-.9z" fill="#f59e0b" stroke="#f59e0b" stroke-width="1"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#fbbf24" stroke="#fbbf24" stroke-width="1"/></symbol>
   </defs>
 </svg>
 
@@ -602,7 +482,6 @@
 </div>
 
 <div class="toast-container" id="toastContainer"></div>
-
 <div id="map"></div>
 
 <div class="header">
@@ -674,9 +553,7 @@
     <div class="section-title">إضافة صديق</div>
     <input type="email" id="friendEmail" placeholder="بريد الصديق الإلكتروني" autocomplete="off">
     <button class="btn btn-primary" onclick="addFriend()"><svg><use href="#i-plus"/></svg> إضافة صديق</button>
-    <div style="font-size:11px; color:#64748b; margin-top:8px; line-height:1.5;">
-      سيظهر صديقك على الخريطة تلقائياً عندما يشارك موقعه.
-    </div>
+    <div style="font-size:11px; color:#64748b; margin-top:8px; line-height:1.5;">سيظهر صديقك على الخريطة تلقائياً عندما يشارك موقعه.</div>
   </div>
 
   <div class="section">
@@ -705,14 +582,8 @@
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import {
-  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-  signOut, onAuthStateChanged, updateProfile
-} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import {
-  getDatabase, ref, set, get, onValue, onDisconnect,
-  remove, serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getDatabase, ref, set, get, onValue, onDisconnect, remove, serverTimestamp, update } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBet2xAAVEFKoP2rL9FFIdj9xZc2sgRnFI",
@@ -728,7 +599,6 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
 
-// ==================== SVG HELPERS ====================
 const ICONS = {
   pin: '<svg class="svg-icon"><use href="#i-pin"/></svg>',
   route: '<svg class="svg-icon"><use href="#i-route"/></svg>',
@@ -744,8 +614,7 @@ const ICONS = {
   target: '<svg class="svg-icon"><use href="#i-target"/></svg>'
 };
 
-// ==================== IRAQ-ONLY MAP WITH WHITE OUTSIDE ====================
-// 🇮🇶 حدود العراق الدقيقة (GeoJSON polygon - simplified)
+// ==================== IRAQ POLYGON (unchanged) ====================
 const IRAQ_POLYGON = [
   [37.38, 42.36], [37.06, 44.79], [37.16, 44.29], [36.60, 44.80],
   [36.20, 45.40], [35.80, 45.60], [35.30, 45.40], [34.80, 45.80],
@@ -764,133 +633,70 @@ const IRAQ_POLYGON = [
   [36.80, 41.20], [37.10, 41.60], [37.30, 42.00], [37.38, 42.36]
 ];
 
-// Bounding box للعراق (للتقييد)
-const IRAQ_BOUNDS = L.latLngBounds(
-  L.latLng(29.06, 38.79),
-  L.latLng(37.38, 48.57)
-);
+const IRAQ_BOUNDS = L.latLngBounds(L.latLng(29.06, 38.79), L.latLng(37.38, 48.57));
 
 const map = L.map('map', {
-  zoomControl: true,
-  attributionControl: false,
-  maxBounds: IRAQ_BOUNDS,
-  maxBoundsViscosity: 1.0,
-  minZoom: 6,
-  maxZoom: 18,
-  zoomSnap: 0.5,
-  zoomDelta: 0.5,
-  wheelPxPerZoomLevel: 90,
-  inertia: true,
-  inertiaDeceleration: 3000,
+  zoomControl: true, attributionControl: false,
+  maxBounds: IRAQ_BOUNDS, maxBoundsViscosity: 1.0,
+  minZoom: 6, maxZoom: 18, zoomSnap: 0.5, zoomDelta: 0.5,
+  wheelPxPerZoomLevel: 90, inertia: true, inertiaDeceleration: 3000,
   worldCopyJump: false
 }).setView([33.3152, 44.3661], 7);
 
-// ============ CRITICAL: Mask everything OUTSIDE Iraq with white ============
-// SVG overlay technique: draw a huge white rectangle with a hole for Iraq
-// The hole reveals the map tiles inside Iraq; everything else = white
+// ============ WHITE MASK OUTSIDE IRAQ (unchanged) ============
 let iraqMaskSvg = null;
-
 function createIraqMask() {
   if (iraqMaskSvg) return;
-  
-  // Create an SVG mask layer
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(SVG_NS, 'svg');
   svg.setAttribute('id', 'iraq-mask-svg');
   svg.style.position = 'absolute';
-  svg.style.top = '0';
-  svg.style.left = '0';
-  svg.style.width = '100%';
-  svg.style.height = '100%';
+  svg.style.top = '0'; svg.style.left = '0';
+  svg.style.width = '100%'; svg.style.height = '100%';
   svg.style.pointerEvents = 'none';
-  svg.style.zIndex = '450'; // above tiles, below markers (markers are 500+)
-  
-  // Get map container size
+  svg.style.zIndex = '450';
   const container = map.getContainer();
-  const w = container.clientWidth;
-  const h = container.clientHeight;
-  
-  svg.setAttribute('width', w);
-  svg.setAttribute('height', h);
-  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-  
-  // Create a huge white rect with a polygon hole (evenodd)
-  // The polygon is drawn in screen coordinates
+  svg.setAttribute('width', container.clientWidth);
+  svg.setAttribute('height', container.clientHeight);
   const path = document.createElementNS(SVG_NS, 'path');
   path.setAttribute('fill', '#ffffff');
   path.setAttribute('fill-rule', 'evenodd');
   path.setAttribute('id', 'iraq-mask-path');
   svg.appendChild(path);
-  
-  // Add to map pane (above tile pane)
   container.appendChild(svg);
   iraqMaskSvg = svg;
-  
   updateIraqMask();
 }
 
 function updateIraqMask() {
   if (!iraqMaskSvg) return;
-  
   const path = document.getElementById('iraq-mask-path');
   if (!path) return;
-  
   const container = map.getContainer();
-  const w = container.clientWidth;
-  const h = container.clientHeight;
-  
-  // Reset size
+  const w = container.clientWidth, h = container.clientHeight;
   iraqMaskSvg.setAttribute('width', w);
   iraqMaskSvg.setAttribute('height', h);
   iraqMaskSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-  
-  // Get map bounds
   const bounds = map.getBounds();
-  const sw = bounds.getSouthWest();
-  const ne = bounds.getNorthEast();
-  
-  // If view is entirely within Iraq, no mask needed (all visible)
-  if (IRAQ_BOUNDS.contains(bounds)) {
-    path.setAttribute('d', '');
-    return;
-  }
-  
-  // Build path: outer rectangle (screen) + inner polygon (Iraq in screen coords)
-  // Even-odd fill: outer filled, inner hole
+  if (IRAQ_BOUNDS.contains(bounds)) { path.setAttribute('d', ''); return; }
   let d = `M 0 0 L ${w} 0 L ${w} ${h} L 0 ${h} Z `;
-  
-  // Inner polygon: convert IRAQ_POLYGON lat/lng to screen points
   const pts = IRAQ_POLYGON.map(([lat, lng]) => {
     const p = map.latLngToContainerPoint([lat, lng]);
     return `${p.x},${p.y}`;
   });
-  
   d += `M ${pts.join(' L ')} Z`;
   path.setAttribute('d', d);
 }
 
-// Update mask on map move/zoom
 map.on('move zoom moveend zoomend resize', updateIraqMask);
 map.on('resize', () => setTimeout(updateIraqMask, 100));
 
-// ============ TILE LAYERS ============
+// ============ ORIGINAL TILE LAYERS ============
 const TILE_LAYERS = {
-  osm: {
-    url: 'https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png',
-    maxZoom: 19, dark: true
-  },
-  dark: {
-    url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-    maxZoom: 19, dark: false
-  },
-  satellite: {
-    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-    maxZoom: 18, dark: false
-  },
-  terrain: {
-    url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
-    maxZoom: 16, dark: false
-  }
+  osm: { url: 'https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', maxZoom: 19, dark: true },
+  dark: { url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', maxZoom: 19, dark: false },
+  satellite: { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', maxZoom: 18, dark: false },
+  terrain: { url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', maxZoom: 16, dark: false }
 };
 
 let currentTileLayer = null;
@@ -900,12 +706,8 @@ function applyTileLayer(name) {
   const cfg = TILE_LAYERS[name] || TILE_LAYERS.osm;
   if (currentTileLayer) map.removeLayer(currentTileLayer);
   currentTileLayer = L.tileLayer(cfg.url, {
-    maxZoom: cfg.maxZoom,
-    referrerPolicy: 'origin',
-    crossOrigin: true,
-    updateWhenZooming: false,
-    updateWhenIdle: true,
-    keepBuffer: 2
+    maxZoom: cfg.maxZoom, referrerPolicy: 'origin', crossOrigin: true,
+    updateWhenZooming: false, updateWhenIdle: true, keepBuffer: 2
   }).addTo(map);
   const pane = document.querySelector('.leaflet-tile-pane');
   if (pane) pane.classList.toggle('dark-off', !cfg.dark);
@@ -916,53 +718,32 @@ function applyTileLayer(name) {
 }
 applyTileLayer(currentLayerName);
 
-// Create mask after map is ready
 setTimeout(() => {
   createIraqMask();
-  // Re-trigger on resize
   window.addEventListener('resize', () => setTimeout(updateIraqMask, 50));
 }, 200);
 
 // ==================== STATE ====================
-let currentUser = null;
-let userProfile = null;
-let myLocation = null;
-let myMarker = null;
-let myAccuracyCircle = null;
-let watchId = null;
-let isSharing = false;
-
-let friendMarkers = {};
-let friendOfflineMarkers = {};    // NEW: offline friend dots
-let friendAccuracyCircles = {};
-let friendTrails = {};
-let friendTrailPoints = {};
-let friendData = {};
-let friendMotionState = {};
-
-let routingControl = null;
-let friendsList = [];
-let friendUnsubscribers = [];
+let currentUser = null, userProfile = null;
+let myLocation = null, myMarker = null, myAccuracyCircle = null;
+let watchId = null, isSharing = false;
+let friendMarkers = {}, friendOfflineMarkers = {}, friendAccuracyCircles = {};
+let friendTrails = {}, friendTrailPoints = {}, friendData = {}, friendMotionState = {};
+let routingControl = null, friendsList = [], friendUnsubscribers = [];
 let mutedFriends = new Set(JSON.parse(localStorage.getItem('gps_muted') || '[]'));
 let showAccuracyCircles = localStorage.getItem('gps_accuracy') === '1';
 let places = JSON.parse(localStorage.getItem('gps_places') || '[]');
+let measureMode = false, measurePoints = [], measureLine = null, measureMarkers = [];
+let mySpeed = 0, myHeading = 0;
+let presenceUnsub = null;
 
-let measureMode = false;
-let measurePoints = [];
-let measureLine = null;
-let measureMarkers = [];
-
-let mySpeed = 0;
-let myHeading = 0;
-
-// ==================== LIVE MOTION ENGINE ====================
 const ANIM_DURATION = 700;
 const MODE_THRESHOLDS = { STILL: 0.5, WALK: 2.5, RUN: 6, VEHICLE: 25 };
 
-function getMotionMode(speedMps) {
-  if (speedMps < MODE_THRESHOLDS.STILL) return 'still';
-  if (speedMps < MODE_THRESHOLDS.WALK) return 'walk';
-  if (speedMps < MODE_THRESHOLDS.RUN) return 'run';
+function getMotionMode(s) {
+  if (s < MODE_THRESHOLDS.STILL) return 'still';
+  if (s < MODE_THRESHOLDS.WALK) return 'walk';
+  if (s < MODE_THRESHOLDS.RUN) return 'run';
   return 'vehicle';
 }
 
@@ -978,13 +759,9 @@ function modeInfo(mode) {
 function ensureMotionState(uid) {
   if (!friendMotionState[uid]) {
     friendMotionState[uid] = {
-      currentLat: null, currentLng: null,
-      targetLat: null, targetLng: null,
-      startLat: null, startLng: null,
-      startTime: 0, animating: false,
-      heading: 0, speed: 0, mode: 'still',
-      rafId: null, lastUpdate: 0,
-      dirty: false
+      currentLat: null, currentLng: null, targetLat: null, targetLng: null,
+      startLat: null, startLng: null, startTime: 0, animating: false,
+      heading: 0, speed: 0, mode: 'still', rafId: null, lastUpdate: 0, dirty: false
     };
   }
   return friendMotionState[uid];
@@ -992,42 +769,25 @@ function ensureMotionState(uid) {
 
 function updateFriendPosition(uid, lat, lng, name, online, accuracy) {
   const st = ensureMotionState(uid);
-
   if (st.currentLat == null) {
-    st.currentLat = lat; st.currentLng = lng;
-    st.targetLat = lat; st.targetLng = lng;
-    st.heading = 0; st.speed = 0; st.mode = 'still';
-    st.lastUpdate = Date.now();
+    st.currentLat = lat; st.currentLng = lng; st.targetLat = lat; st.targetLng = lng;
+    st.heading = 0; st.speed = 0; st.mode = 'still'; st.lastUpdate = Date.now();
     placeOrUpdateFriendMarker(uid, name, online);
     return;
   }
-
   if (st.currentLat === lat && st.currentLng === lng) return;
-
   const now = Date.now();
   const dt = (now - (st.lastUpdate || now)) / 1000;
   const dist = distanceBetween(st.currentLat, st.currentLng, lat, lng);
   const heading = bearingBetween(st.currentLat, st.currentLng, lat, lng);
   const speed = dt > 0 ? Math.min(dist / Math.max(dt, 0.5), 50) : 0;
-
-  st.startLat = st.currentLat;
-  st.startLng = st.currentLng;
-  st.targetLat = lat;
-  st.targetLng = lng;
+  st.startLat = st.currentLat; st.startLng = st.currentLng;
+  st.targetLat = lat; st.targetLng = lng;
   st.startTime = performance.now();
-  st.heading = heading;
-  st.speed = speed;
-  st.mode = getMotionMode(speed);
-  st.lastUpdate = now;
-  st.animating = true;
-
-  friendData[uid] = {
-    ...friendData[uid], lat, lng, name, online, accuracy,
-    heading, speed, mode: st.mode, speedKmh: speed * 3.6
-  };
-
+  st.heading = heading; st.speed = speed; st.mode = getMotionMode(speed);
+  st.lastUpdate = now; st.animating = true;
+  friendData[uid] = { ...friendData[uid], lat, lng, name, online, accuracy, heading, speed, mode: st.mode, speedKmh: speed * 3.6 };
   placeOrUpdateFriendMarker(uid, name, online);
-
   if (!st.rafId) animateFriendMarker(uid);
   recordTrailPoint(uid, lat, lng, st.mode);
 }
@@ -1035,42 +795,25 @@ function updateFriendPosition(uid, lat, lng, name, online, accuracy) {
 function animateFriendMarker(uid) {
   const st = friendMotionState[uid];
   if (!st || !st.animating) { if (st) st.rafId = null; return; }
-
   const now = performance.now();
   const t = Math.min((now - st.startTime) / ANIM_DURATION, 1);
   const eased = 1 - Math.pow(1 - t, 3);
-
   st.currentLat = st.startLat + (st.targetLat - st.startLat) * eased;
   st.currentLng = st.startLng + (st.targetLng - st.startLng) * eased;
-
   const marker = friendMarkers[uid];
   if (marker) {
     marker.setLatLng([st.currentLat, st.currentLng]);
-    if (st.dirty) {
-      updateMarkerVisuals(uid);
-      st.dirty = false;
-    }
+    if (st.dirty) { updateMarkerVisuals(uid); st.dirty = false; }
   }
-
-  if (friendAccuracyCircles[uid]) {
-    friendAccuracyCircles[uid].setLatLng([st.currentLat, st.currentLng]);
-  }
-
-  if (t < 1) {
-    st.rafId = requestAnimationFrame(() => animateFriendMarker(uid));
-  } else {
-    st.animating = false;
-    st.rafId = null;
+  if (friendAccuracyCircles[uid]) friendAccuracyCircles[uid].setLatLng([st.currentLat, st.currentLng]);
+  if (t < 1) { st.rafId = requestAnimationFrame(() => animateFriendMarker(uid)); }
+  else {
+    st.animating = false; st.rafId = null;
     updateMarkerVisuals(uid);
     setTimeout(() => {
       if (!st.animating) {
-        st.speed = 0;
-        st.mode = 'still';
-        if (friendData[uid]) {
-          friendData[uid].speed = 0;
-          friendData[uid].mode = 'still';
-          friendData[uid].speedKmh = 0;
-        }
+        st.speed = 0; st.mode = 'still';
+        if (friendData[uid]) { friendData[uid].speed = 0; friendData[uid].mode = 'still'; friendData[uid].speedKmh = 0; }
         updateMarkerVisuals(uid);
         scheduleFriendListRender();
       }
@@ -1078,39 +821,25 @@ function animateFriendMarker(uid) {
   }
 }
 
-// ============ ONLINE MARKER (live) ============
 function placeOrUpdateFriendMarker(uid, name, online) {
   const st = ensureMotionState(uid);
   const color = colorHexFor(uid);
   const initial = esc(name).charAt(0).toUpperCase();
-
-  // Remove offline dot if exists
-  if (friendOfflineMarkers[uid]) {
-    map.removeLayer(friendOfflineMarkers[uid]);
-    delete friendOfflineMarkers[uid];
-  }
-
+  if (friendOfflineMarkers[uid]) { map.removeLayer(friendOfflineMarkers[uid]); delete friendOfflineMarkers[uid]; }
   if (!friendMarkers[uid]) {
     const icon = L.divIcon({
       className: 'live-marker-wrap',
-      html: `
-        <div class="live-marker" id="lm-${uid}" style="--marker-color:${color}">
-          <div class="pulse-ring"></div>
-          <div class="dot-wrap"><span class="initial">${initial}</span></div>
-          <div class="heading-arrow"></div>
-          <div class="speed-bubble">0 كم/س</div>
-          <div class="mode-badge">${ICONS.foot}</div>
-        </div>
-      `,
-      iconSize: [44, 44],
-      iconAnchor: [22, 38],
-      popupAnchor: [0, -36]
+      html: `<div class="live-marker" id="lm-${uid}" style="--marker-color:${color}">
+        <div class="pulse-ring"></div>
+        <div class="dot-wrap"><span class="initial">${initial}</span></div>
+        <div class="heading-arrow"></div>
+        <div class="speed-bubble">0 كم/س</div>
+        <div class="mode-badge">${ICONS.foot}</div>
+      </div>`,
+      iconSize: [44, 44], iconAnchor: [22, 38], popupAnchor: [0, -36]
     });
-
-    friendMarkers[uid] = L.marker([st.currentLat, st.currentLng], {
-      icon, zIndexOffset: 500
-    }).addTo(map).bindPopup(buildFriendPopup(friendData[uid] || { name, online }, uid));
-
+    friendMarkers[uid] = L.marker([st.currentLat, st.currentLng], { icon, zIndexOffset: 500 })
+      .addTo(map).bindPopup(buildFriendPopup(friendData[uid] || { name, online }, uid));
     friendMarkers[uid].on('click', () => focusFriend(uid));
   } else {
     friendMarkers[uid].setPopupContent(buildFriendPopup(friendData[uid] || { name, online }, uid));
@@ -1118,65 +847,34 @@ function placeOrUpdateFriendMarker(uid, name, online) {
   updateMarkerVisuals(uid);
 }
 
-// ============ OFFLINE FRIEND DOT (NEW) ============
 function placeOfflineFriendDot(uid, name, lat, lng, lastSeen) {
-  // Remove live marker if exists
-  if (friendMarkers[uid]) {
-    map.removeLayer(friendMarkers[uid]);
-    delete friendMarkers[uid];
-  }
-  
-  if (!lat || !lng) return; // no last known position
-  
-  const color = '#64748b'; // gray for offline
+  if (friendMarkers[uid]) { map.removeLayer(friendMarkers[uid]); delete friendMarkers[uid]; }
+  if (!lat || !lng) return;
+  const color = '#64748b';
   const initial = esc(name).charAt(0).toUpperCase();
-  
-  // Remove existing offline dot
-  if (friendOfflineMarkers[uid]) {
-    map.removeLayer(friendOfflineMarkers[uid]);
-    delete friendOfflineMarkers[uid];
-  }
-  
+  if (friendOfflineMarkers[uid]) { map.removeLayer(friendOfflineMarkers[uid]); delete friendOfflineMarkers[uid]; }
   const icon = L.divIcon({
     className: 'offline-friend-dot-wrap',
-    html: `
-      <div class="offline-friend-dot" style="--dot-color:${color}">
-        <div class="ring">${initial}</div>
-      </div>
-    `,
-    iconSize: [22, 22],
-    iconAnchor: [11, 11],
-    popupAnchor: [0, -11]
+    html: `<div class="offline-friend-dot" style="--dot-color:${color}"><div class="ring">${initial}</div></div>`,
+    iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -11]
   });
-  
-  friendOfflineMarkers[uid] = L.marker([lat, lng], {
-    icon,
-    zIndexOffset: 300
-  }).addTo(map).bindPopup(buildFriendPopup(friendData[uid] || { name, online: false, lastSeen }, uid));
-  
+  friendOfflineMarkers[uid] = L.marker([lat, lng], { icon, zIndexOffset: 300 })
+    .addTo(map).bindPopup(buildFriendPopup(friendData[uid] || { name, online: false, lastSeen }, uid));
   friendOfflineMarkers[uid].on('click', () => focusFriend(uid));
 }
 
 function updateMarkerVisuals(uid) {
-  const d = friendData[uid];
-  const st = friendMotionState[uid];
+  const d = friendData[uid], st = friendMotionState[uid];
   if (!d || !st) return;
-
   const el = document.getElementById(`lm-${uid}`);
   if (!el) return;
-
   const isMoving = st.mode !== 'still' && st.speed > MODE_THRESHOLDS.STILL;
   el.classList.toggle('moving', isMoving);
   el.classList.toggle('standing', !isMoving);
-
   const arrow = el.querySelector('.heading-arrow');
-  if (arrow) {
-    arrow.style.transform = `translateX(-50%) rotate(${st.heading}deg)`;
-    arrow.style.transformOrigin = '50% 26px';
-  }
+  if (arrow) { arrow.style.transform = `translateX(-50%) rotate(${st.heading}deg)`; arrow.style.transformOrigin = '50% 26px'; }
   const bubble = el.querySelector('.speed-bubble');
   if (bubble) bubble.textContent = `${Math.round((st.speed || 0) * 3.6)} كم/س`;
-
   const badge = el.querySelector('.mode-badge');
   if (badge) {
     const info = modeInfo(st.mode);
@@ -1187,106 +885,59 @@ function updateMarkerVisuals(uid) {
 }
 
 function bearingBetween(lat1, lng1, lat2, lng2) {
-  const φ1 = lat1 * Math.PI / 180;
-  const φ2 = lat2 * Math.PI / 180;
+  const φ1 = lat1 * Math.PI / 180, φ2 = lat2 * Math.PI / 180;
   const Δλ = (lng2 - lng1) * Math.PI / 180;
   const y = Math.sin(Δλ) * Math.cos(φ2);
   const x = Math.cos(φ1) * Math.sin(φ2) - Math.sin(φ1) * Math.cos(φ2) * Math.cos(Δλ);
-  const θ = Math.atan2(y, x);
-  return ((θ * 180 / Math.PI) + 360) % 360;
+  return ((Math.atan2(y, x) * 180 / Math.PI) + 360) % 360;
 }
 
 let renderPending = false;
 function scheduleFriendListRender() {
   if (renderPending) return;
   renderPending = true;
-  requestAnimationFrame(() => {
-    renderFriendsList();
-    renderPending = false;
-  });
+  requestAnimationFrame(() => { renderFriendsList(); renderPending = false; });
 }
 
-// ==================== POPUP BUILDER ====================
 function buildFriendPopup(d, uid) {
   const st = friendMotionState[uid] || { mode: 'still', speed: 0, heading: 0 };
   const modeInf = modeInfo(st.mode);
   const kmh = Math.round((st.speed || 0) * 3.6);
   const isMoving = st.mode !== 'still' && st.speed > MODE_THRESHOLDS.STILL;
   const isOnline = d.online;
-  
-  // Last seen time formatting
-  let lastSeenText = '';
-  let lastSeenFull = '';
-  if (d.lastSeen) {
-    lastSeenText = timeAgo(d.lastSeen);
-    lastSeenFull = formatFullDateTime(d.lastSeen);
-  }
-  
-  // Status badge
   const statusHtml = isOnline
     ? `<div class="popup-status online"><span class="dot"></span> متصل الآن</div>`
-    : `<div class="popup-status offline"><span class="dot"></span> غير متصل</div>`;
-  
-  // Last seen section (always shown if data exists, especially when offline)
+    : `<div class="popup-status offline"><span class="dot"></span> غير متصل — آخر موقع محفوظ</div>`;
   let lastSeenHtml = '';
   if (d.lastSeen) {
-    lastSeenHtml = `
-      <div class="last-seen-time">
-        <div style="display:flex; align-items:center; gap:4px; margin-bottom:2px;">
-          <svg style="width:11px; height:11px;"><use href="#i-clock"/></svg>
-          <b>${isOnline ? 'آخر نشاط:' : 'آخر ظهور:'}</b> ${lastSeenText}
-        </div>
-        <div style="color:#94a3b8; font-size:10px; direction:ltr; text-align:right;">${lastSeenFull}</div>
+    lastSeenHtml = `<div class="last-seen-time">
+      <div style="display:flex; align-items:center; gap:4px; margin-bottom:2px;">
+        <svg style="width:11px; height:11px;"><use href="#i-clock"/></svg>
+        <b>${isOnline ? 'آخر نشاط:' : 'آخر ظهور:'}</b> ${timeAgo(d.lastSeen)}
       </div>
-    `;
+      <div style="color:#94a3b8; font-size:10px; direction:ltr; text-align:right;">${formatFullDateTime(d.lastSeen)}</div>
+    </div>`;
   } else if (!isOnline) {
     lastSeenHtml = `<div class="last-seen-time" style="color:#94a3b8;">آخر ظهور: غير معروف</div>`;
   }
-  
-  // Movement info (only when online & moving)
   const moveHtml = (isOnline && isMoving)
-    ? `<div class="popup-row">${ICONS[modeInf.icon]} ${modeInf.label} · ${kmh} كم/س</div>`
-    : '';
-  
-  // Coords
+    ? `<div class="popup-row">${ICONS[modeInf.icon]} ${modeInf.label} · ${kmh} كم/س</div>` : '';
   const coordsHtml = (d.lat != null && d.lng != null)
-    ? `<div class="popup-row" style="direction:ltr; font-family:monospace;">${d.lat.toFixed(5)}, ${d.lng.toFixed(5)}</div>`
-    : '';
-  
-  // Accuracy
-  const accHtml = d.accuracy
-    ? `<div class="popup-row">الدقة: ${d.accuracy}م</div>`
-    : '';
-  
-  // Route button (only if we have location + my location)
+    ? `<div class="popup-row" style="direction:ltr; font-family:monospace;">${d.lat.toFixed(5)}, ${d.lng.toFixed(5)}</div>` : '';
+  const accHtml = d.accuracy ? `<div class="popup-row">الدقة: ${d.accuracy}م</div>` : '';
   const routeBtnHtml = (d.lat != null && myLocation)
-    ? `<button class="popup-btn" onclick="routeTo('${uid}')">التوجيه إليه</button>`
-    : '';
-  
-  return `
-    <div class="popup-card">
-      <div class="popup-name">${esc(d.name || 'صديق')}</div>
-      ${statusHtml}
-      ${moveHtml}
-      ${coordsHtml}
-      ${accHtml}
-      ${lastSeenHtml}
-      ${routeBtnHtml}
-    </div>
-  `;
+    ? `<button class="popup-btn" onclick="routeTo('${uid}')">التوجيه إليه</button>` : '';
+  return `<div class="popup-card">
+    <div class="popup-name">${esc(d.name || 'صديق')}</div>
+    ${statusHtml}${moveHtml}${coordsHtml}${accHtml}${lastSeenHtml}${routeBtnHtml}
+  </div>`;
 }
 
-// ==================== DATE/TIME FORMATTING ====================
 function formatFullDateTime(ts) {
   if (!ts) return '';
   const d = new Date(ts);
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  const hour = String(d.getHours()).padStart(2, '0');
-  const min = String(d.getMinutes()).padStart(2, '0');
-  const sec = String(d.getSeconds()).padStart(2, '0');
-  return `${year}/${month}/${day} - ${hour}:${min}:${sec}`;
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}/${p(d.getMonth() + 1)}/${p(d.getDate())} - ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
 }
 
 function timeAgo(ts) {
@@ -1306,7 +957,6 @@ function timeAgo(ts) {
   return `قبل ${Math.floor(months / 12)} سنة`;
 }
 
-// ==================== TOAST ====================
 function toast(msg, type = 'info', duration = 3000) {
   const c = document.getElementById('toastContainer');
   const el = document.createElement('div');
@@ -1334,23 +984,17 @@ window.handleAuth = async () => {
   const errEl = document.getElementById('authError');
   const btn = document.getElementById('authBtn');
   errEl.textContent = '';
-
   if (!email || !password) { errEl.textContent = 'أدخل البريد وكلمة المرور'; return; }
   if (password.length < 6) { errEl.textContent = 'كلمة المرور 6 أحرف على الأقل'; return; }
-
   btn.innerHTML = '<div class="spinner"></div>';
   btn.disabled = true;
-
   try {
     if (authMode === 'register') {
       const name = document.getElementById('regName').value.trim();
       if (!name) throw new Error('أدخل اسمك');
       const cred = await createUserWithEmailAndPassword(auth, email, password);
       await updateProfile(cred.user, { displayName: name });
-      await set(ref(db, `users/${cred.user.uid}`), {
-        name, email: email.toLowerCase(),
-        createdAt: serverTimestamp()
-      });
+      await set(ref(db, `users/${cred.user.uid}`), { name, email: email.toLowerCase(), createdAt: serverTimestamp() });
     } else {
       await signInWithEmailAndPassword(auth, email, password);
     }
@@ -1371,12 +1015,12 @@ window.handleAuth = async () => {
   }
 };
 
+// ✅ عند تسجيل الدخول: تشغيل تلقائي + حضور + مراقبة الإشعارات
 onAuthStateChanged(auth, async (user) => {
   if (user) {
     currentUser = user;
     const snap = await get(ref(db, `users/${user.uid}`));
     userProfile = snap.exists() ? snap.val() : { name: user.displayName || 'مستخدم', email: user.email };
-
     document.getElementById('authScreen').classList.add('hidden');
     document.getElementById('meName').textContent = userProfile.name;
     document.getElementById('meAvatar').textContent = userProfile.name.charAt(0).toUpperCase();
@@ -1385,6 +1029,23 @@ onAuthStateChanged(auth, async (user) => {
     renderPlaces();
     startPresenceHeartbeat();
     requestNotificationPermission();
+
+    // ✅ AUTO-START SHARING
+    // إذا كان هناك موقع محفوظ سابقاً → استخدمه مؤقتاً حتى وصول أول تحديد جديد
+    const locSnap = await get(ref(db, `locations/${currentUser.uid}`));
+    if (locSnap.exists()) {
+      const prevLoc = locSnap.val();
+      if (prevLoc && prevLoc.lat && prevLoc.lng) {
+        myLocation = { lat: prevLoc.lat, lng: prevLoc.lng, accuracy: prevLoc.accuracy || 20, speed: 0, heading: 0 };
+        updateMyMarker();
+        toast('تم استعادة موقعك السابق', 'info', 1500);
+      }
+    }
+    // ابدأ المشاركة تلقائياً بعد لحظة
+    setTimeout(() => { startSharing(true); }, 800);
+
+    // ✅ WATCH INCOMING FRIEND REQUESTS
+    watchIncomingFriendRequests();
   } else {
     currentUser = null;
     cleanup();
@@ -1392,66 +1053,89 @@ onAuthStateChanged(auth, async (user) => {
   }
 });
 
+// ✅ عند الخروج: نحفظ آخر موقع (لا نحذفه!)
 window.logout = async () => {
-  if (isSharing) await stopSharing();
-  if (currentUser) await remove(ref(db, `locations/${currentUser.uid}`));
+  if (watchId) { navigator.geolocation.clearWatch(watchId); watchId = null; isSharing = false; }
+  if (currentUser) {
+    // ✅ نحفظ آخر موقع مع sharing:false بدل الحذف
+    if (myLocation) {
+      try {
+        await update(ref(db, `locations/${currentUser.uid}`), {
+          sharing: false,
+          lastKnownAt: serverTimestamp()
+        });
+      } catch (e) { console.warn('save last location error:', e); }
+    }
+    // presence offline
+    try {
+      await set(ref(db, `status/${currentUser.uid}`), { online: false, lastSeen: serverTimestamp() });
+    } catch (e) {}
+  }
   await signOut(auth);
 };
 
+// ==================== PRESENCE (with .info/connected) ====================
 function startPresenceHeartbeat() {
   const statusRef = ref(db, `status/${currentUser.uid}`);
-  set(statusRef, { online: true, lastSeen: serverTimestamp() });
-  onDisconnect(statusRef).set({ online: false, lastSeen: serverTimestamp() });
+  const connectedRef = ref(db, '.info/connected');
+  presenceUnsub = onValue(connectedRef, (snap) => {
+    if (snap.val() !== true) return;
+    onDisconnect(statusRef).set({ online: false, lastSeen: serverTimestamp() });
+    set(statusRef, { online: true, lastSeen: serverTimestamp() });
+  });
 }
 
-// ==================== SHARING ====================
-window.startSharing = () => {
-  if (!navigator.geolocation) return toast('المتصفح لا يدعم تحديد الموقع', 'error');
+// ==================== SHARING (AUTO) ====================
+window.startSharing = (isAuto = false) => {
+  if (!navigator.geolocation) {
+    if (!isAuto) toast('المتصفح لا يدعم تحديد الموقع', 'error');
+    return;
+  }
   if (isSharing) return;
-
   let firstFix = true;
   watchId = navigator.geolocation.watchPosition(
     async (pos) => {
-      myLocation = {
-        lat: pos.coords.latitude, lng: pos.coords.longitude,
-        accuracy: pos.coords.accuracy,
-        speed: pos.coords.speed || 0, heading: pos.coords.heading || 0
-      };
+      myLocation = { lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: pos.coords.accuracy, speed: pos.coords.speed || 0, heading: pos.coords.heading || 0 };
       mySpeed = myLocation.speed; myHeading = myLocation.heading;
-
-      document.getElementById('myCoords').innerHTML =
-        `موقع: ${myLocation.lat.toFixed(5)}, ${myLocation.lng.toFixed(5)}<br>الدقة: ${Math.round(myLocation.accuracy)}م`;
+      document.getElementById('myCoords').innerHTML = `موقع: ${myLocation.lat.toFixed(5)}, ${myLocation.lng.toFixed(5)}<br>الدقة: ${Math.round(myLocation.accuracy)}م`;
       document.getElementById('statAccuracy').textContent = Math.round(myLocation.accuracy);
-
       updateMyMarker();
       updateCompass();
-
       if (currentUser) {
         const locRef = ref(db, `locations/${currentUser.uid}`);
         await set(locRef, {
           lat: myLocation.lat, lng: myLocation.lng,
           accuracy: Math.round(myLocation.accuracy),
-          name: userProfile.name, updatedAt: serverTimestamp(), sharing: true
+          name: userProfile.name,
+          updatedAt: serverTimestamp(),
+          sharing: true
         });
-        onDisconnect(locRef).remove();
+        // ✅ عند قطع الاتصال: لا نحذف — نخلي الموقع مع sharing:false
+        onDisconnect(locRef).update({
+          sharing: false,
+          lastKnownAt: serverTimestamp()
+        });
       }
-
       if (firstFix) {
         map.setView([myLocation.lat, myLocation.lng], 13, { animate: true });
         firstFix = false;
-        toast('تم تحديد موقعك بنجاح', 'success');
+        if (!isAuto) toast('تم تحديد موقعك بنجاح', 'success');
+        else toast('تم تشغيل مشاركة الموقع تلقائياً', 'success', 2500);
       }
     },
-    (err) => toast('فشل تحديد الموقع: ' + err.message, 'error', 5000),
+    (err) => {
+      if (!isAuto) toast('فشل تحديد الموقع: ' + err.message, 'error', 5000);
+      else console.warn('auto-sharing error:', err);
+    },
     { enableHighAccuracy: true, maximumAge: 3000, timeout: 10000 }
   );
-
   isSharing = true;
   document.getElementById('shareBtn').classList.add('hidden');
   document.getElementById('stopShareBtn').classList.remove('hidden');
   document.getElementById('myStatusDot').classList.remove('offline');
 };
 
+// ✅ عند إيقاف المشاركة يدوياً: نحفظ آخر موقع (لا نحذفه)
 window.stopSharing = async () => {
   if (watchId) { navigator.geolocation.clearWatch(watchId); watchId = null; }
   isSharing = false;
@@ -1460,28 +1144,31 @@ window.stopSharing = async () => {
   document.getElementById('myStatusDot').classList.add('offline');
   if (myAccuracyCircle) { map.removeLayer(myAccuracyCircle); myAccuracyCircle = null; }
   if (currentUser) {
-    await remove(ref(db, `locations/${currentUser.uid}`));
-    if (myMarker) { map.removeLayer(myMarker); myMarker = null; }
+    try {
+      await update(ref(db, `locations/${currentUser.uid}`), {
+        sharing: false,
+        lastKnownAt: serverTimestamp()
+      });
+    } catch (e) { console.warn('save last location error:', e); }
+    // ✅ نترك علامتي على الخريطة في آخر موقع
+    // (لا نحذف myMarker)
   }
 };
 
 function updateMyMarker() {
   if (!myLocation) return;
   const latlng = [myLocation.lat, myLocation.lng];
-  if (myMarker) {
-    myMarker.setLatLng(latlng);
-  } else {
+  if (myMarker) myMarker.setLatLng(latlng);
+  else {
     const icon = L.divIcon({
       className: 'live-marker-wrap',
-      html: `
-        <div class="live-marker" id="lm-me" style="--marker-color:#22c55e">
-          <div class="pulse-ring"></div>
-          <div class="dot-wrap"><span class="initial">أنا</span></div>
-          <div class="heading-arrow"></div>
-          <div class="speed-bubble">0 كم/س</div>
-          <div class="mode-badge">${ICONS.stand}</div>
-        </div>
-      `,
+      html: `<div class="live-marker" id="lm-me" style="--marker-color:#22c55e">
+        <div class="pulse-ring"></div>
+        <div class="dot-wrap"><span class="initial">أنا</span></div>
+        <div class="heading-arrow"></div>
+        <div class="speed-bubble">0 كم/س</div>
+        <div class="mode-badge">${ICONS.stand}</div>
+      </div>`,
       iconSize: [44, 44], iconAnchor: [22, 38], popupAnchor: [0, -36]
     });
     myMarker = L.marker(latlng, { icon, zIndexOffset: 1000 }).addTo(map).bindPopup('<b>موقعي الحالي</b>');
@@ -1493,18 +1180,11 @@ function updateMyMarker() {
     el.classList.toggle('moving', isMoving);
     el.classList.toggle('standing', !isMoving);
     const arrow = el.querySelector('.heading-arrow');
-    if (arrow) {
-      arrow.style.transform = `translateX(-50%) rotate(${myHeading || 0}deg)`;
-      arrow.style.transformOrigin = '50% 26px';
-    }
+    if (arrow) { arrow.style.transform = `translateX(-50%) rotate(${myHeading || 0}deg)`; arrow.style.transformOrigin = '50% 26px'; }
     const bubble = el.querySelector('.speed-bubble');
     if (bubble) bubble.textContent = `${Math.round((mySpeed || 0) * 3.6)} كم/س`;
     const badge = el.querySelector('.mode-badge');
-    if (badge) {
-      const info = modeInfo(mode);
-      badge.innerHTML = ICONS[info.icon];
-      badge.style.borderColor = info.color;
-    }
+    if (badge) { const info = modeInfo(mode); badge.innerHTML = ICONS[info.icon]; badge.style.borderColor = info.color; }
     el.style.setProperty('--marker-color', isMoving ? modeInfo(mode).color : '#22c55e');
   }
   if (showAccuracyCircles) {
@@ -1522,56 +1202,85 @@ function updateCompass() {
   if (headEl) headEl.textContent = `${Math.round(myHeading || 0)}°`;
 }
 
-// ==================== FRIENDS ====================
+// ==================== BIDIRECTIONAL FRIEND ADD ====================
 window.addFriend = async () => {
   const email = document.getElementById('friendEmail').value.trim().toLowerCase();
   if (!email) return toast('أدخل بريد الصديق', 'warning');
-
   const usersSnap = await get(ref(db, 'users'));
   if (!usersSnap.exists()) return toast('لا يوجد مستخدمون بعد', 'warning');
-
   let friendUid = null, friendName = null;
   usersSnap.forEach(child => {
     const u = child.val();
-    if (u.email && u.email.toLowerCase() === email) {
-      friendUid = child.key; friendName = u.name;
-    }
+    if (u.email && u.email.toLowerCase() === email) { friendUid = child.key; friendName = u.name; }
   });
-
   if (!friendUid) return toast('لا يوجد مستخدم بهذا البريد', 'error');
   if (friendUid === currentUser.uid) return toast('لا يمكن إضافة نفسك!', 'warning');
 
-  await set(ref(db, `friends/${currentUser.uid}/${friendUid}`), {
+  // ✅ إضافة صديق بشكل ثنائي الاتجاه
+  const updates = {};
+  updates[`friends/${currentUser.uid}/${friendUid}`] = {
     name: friendName, email, addedAt: serverTimestamp()
-  });
+  };
+  // ✅ إضافة أنا في قائمة صديقي
+  updates[`friends/${friendUid}/${currentUser.uid}`] = {
+    name: userProfile.name, email: userProfile.email.toLowerCase(), addedAt: serverTimestamp()
+  };
+  // ✅ إشعار للطرف الآخر
+  updates[`notifications/${friendUid}`] = {
+    type: 'friend_added',
+    from: currentUser.uid,
+    fromName: userProfile.name,
+    fromEmail: userProfile.email.toLowerCase(),
+    at: serverTimestamp(),
+    read: false
+  };
+
+  await update(ref(db), updates);
 
   document.getElementById('friendEmail').value = '';
   await loadFriends();
-  toast(`تمت إضافة ${esc(friendName)}`, 'success');
+  toast(`تمت إضافة ${esc(friendName)} — وتم إشعاره`, 'success');
 };
+
+// ✅ مراقبة الإشعارات الواردة
+function watchIncomingFriendRequests() {
+  if (!currentUser) return;
+  const notifRef = ref(db, `notifications/${currentUser.uid}`);
+  onValue(notifRef, (snap) => {
+    if (!snap.exists()) return;
+    const n = snap.val();
+    if (n && !n.read && n.type === 'friend_added') {
+      toast(`<b>${esc(n.fromName || 'مستخدم')}</b> أضافك في قائمة أصدقائه<br><span style="font-size:11px;color:#94a3b8;">يمكنكما الآن تبادل المواقع</span>`, 'info', 6000);
+      // إعادة تحميل قائمة الأصدقاء لضمان التحديث
+      loadFriends();
+      // علّم الإشعار كمقروء
+      setTimeout(() => {
+        update(ref(db, `notifications/${currentUser.uid}`), { read: true }).catch(() => {});
+      }, 1000);
+    }
+  });
+}
 
 window.removeFriend = async (uid) => {
   if (!confirm('إزالة هذا الصديق؟')) return;
-  await remove(ref(db, `friends/${currentUser.uid}/${uid}`));
+  // ✅ إزالة ثنائية
+  const updates = {};
+  updates[`friends/${currentUser.uid}/${uid}`] = null;
+  updates[`friends/${uid}/${currentUser.uid}`] = null;
+  await update(ref(db), updates);
+
   if (friendMarkers[uid]) { map.removeLayer(friendMarkers[uid]); delete friendMarkers[uid]; }
   if (friendOfflineMarkers[uid]) { map.removeLayer(friendOfflineMarkers[uid]); delete friendOfflineMarkers[uid]; }
   if (friendAccuracyCircles[uid]) { map.removeLayer(friendAccuracyCircles[uid]); delete friendAccuracyCircles[uid]; }
   if (friendTrails[uid]) { map.removeLayer(friendTrails[uid]); delete friendTrails[uid]; }
-  delete friendTrailPoints[uid];
-  delete friendData[uid];
-  delete friendMotionState[uid];
+  delete friendTrailPoints[uid]; delete friendData[uid]; delete friendMotionState[uid];
   await loadFriends();
 };
 
 window.toggleMuteFriend = (uid, ev) => {
   if (ev) ev.stopPropagation();
-  if (mutedFriends.has(uid)) {
-    mutedFriends.delete(uid);
-    toast('تم إلغاء الكتم', 'info', 1500);
-  } else {
-    mutedFriends.add(uid);
-    toast('تم كتم الصديق', 'info', 1500);
-  }
+  if (mutedFriends.has(uid)) { mutedFriends.delete(uid); toast('تم إلغاء الكتم', 'info', 1500); }
+  else { mutedFriends.add(uid); toast('تم كتم الصديق', 'info', 1500); }
   localStorage.setItem('gps_muted', JSON.stringify([...mutedFriends]));
   updateFriendMarkerVisibility(uid);
   scheduleFriendListRender();
@@ -1593,16 +1302,11 @@ function updateFriendMarkerVisibility(uid) {
 }
 
 async function loadFriends() {
-  friendUnsubscribers.forEach(fn => fn());
-  friendUnsubscribers = [];
-
+  friendUnsubscribers.forEach(fn => fn()); friendUnsubscribers = [];
   const snap = await get(ref(db, `friends/${currentUser.uid}`));
   friendsList = [];
   if (snap.exists()) snap.forEach(c => friendsList.push({ uid: c.key, ...c.val() }));
-
-  renderFriendsList();
-  updateStats();
-  subscribeToFriendsData();
+  renderFriendsList(); updateStats(); subscribeToFriendsData();
 }
 
 function subscribeToFriendsData() {
@@ -1612,33 +1316,30 @@ function subscribeToFriendsData() {
         const data = snap.val();
         const prev = friendData[friend.uid];
         const online = data.sharing === true;
+        // ✅ الموقع محفوظ دائماً حتى لو sharing=false
         friendData[friend.uid] = { ...friend, ...data, online };
 
         if (data.lat != null && data.lng != null && !mutedFriends.has(friend.uid)) {
-          updateFriendPosition(friend.uid, data.lat, data.lng, friend.name, online, data.accuracy);
+          if (online) {
+            // ✅ متصل → علامة حية مع حركة
+            updateFriendPosition(friend.uid, data.lat, data.lng, friend.name, true, data.accuracy);
+          } else {
+            // ✅ غير متصل لكن له موقع → نقطة رمادية في آخر موقع
+            placeOfflineFriendDot(friend.uid, friend.name, data.lat, data.lng, data.updatedAt || data.lastKnownAt);
+          }
         }
-        if (prev && prev.lat != null && prev.online && !mutedFriends.has(friend.uid)) {
+        if (prev && prev.lat != null && prev.online && online && !mutedFriends.has(friend.uid)) {
           const dist = distanceBetween(prev.lat, prev.lng, data.lat, data.lng);
           if (dist > 500) notifyFriendMoved(friend.name, dist);
         }
       } else {
-        // No active location -> check if we have last position data
-        const prev = friendData[friend.uid];
-        if (prev && prev.lat != null) {
-          // Show offline dot at last known position
-          friendData[friend.uid] = { ...prev, online: false };
-          if (!mutedFriends.has(friend.uid)) {
-            placeOfflineFriendDot(friend.uid, prev.name, prev.lat, prev.lng, prev.lastSeen);
-          }
-        } else {
-          friendData[friend.uid] = { ...friend, online: false, lat: null, lng: null };
-          if (friendMarkers[friend.uid]) { map.removeLayer(friendMarkers[friend.uid]); delete friendMarkers[friend.uid]; }
-          if (friendOfflineMarkers[friend.uid]) { map.removeLayer(friendOfflineMarkers[friend.uid]); delete friendOfflineMarkers[friend.uid]; }
-        }
+        // لا يوجد موقع محفوظ (جديد لم يشارك أبداً)
+        friendData[friend.uid] = { ...friend, online: false, lat: null, lng: null };
+        if (friendMarkers[friend.uid]) { map.removeLayer(friendMarkers[friend.uid]); delete friendMarkers[friend.uid]; }
+        if (friendOfflineMarkers[friend.uid]) { map.removeLayer(friendOfflineMarkers[friend.uid]); delete friendOfflineMarkers[friend.uid]; }
         if (friendAccuracyCircles[friend.uid]) { map.removeLayer(friendAccuracyCircles[friend.uid]); delete friendAccuracyCircles[friend.uid]; }
       }
-      scheduleFriendListRender();
-      updateStats();
+      scheduleFriendListRender(); updateStats();
     });
     friendUnsubscribers.push(locUnsub);
 
@@ -1649,11 +1350,7 @@ function subscribeToFriendsData() {
         friendData[friend.uid].lastSeen = status.lastSeen || friendData[friend.uid].lastSeen;
         friendData[friend.uid].online = status.online && friendData[friend.uid].lat != null;
 
-        if (!wasOnline && friendData[friend.uid].online && !mutedFriends.has(friend.uid)) {
-          notifyFriendOnline(friend.name);
-        }
-
-        // If transitioned offline -> show offline dot
+        // ✅ انتقال من متصل → غير متصل: نحول إلى نقطة رمادية
         if (wasOnline && !friendData[friend.uid].online && friendData[friend.uid].lat != null && !mutedFriends.has(friend.uid)) {
           placeOfflineFriendDot(
             friend.uid,
@@ -1663,17 +1360,26 @@ function subscribeToFriendsData() {
             status.lastSeen
           );
         }
-
+        // ✅ انتقال من غير متصل → متصل
+        if (!wasOnline && friendData[friend.uid].online && friendData[friend.uid].lat != null && !mutedFriends.has(friend.uid)) {
+          notifyFriendOnline(friend.name);
+          updateFriendPosition(
+            friend.uid,
+            friendData[friend.uid].lat,
+            friendData[friend.uid].lng,
+            friendData[friend.uid].name,
+            true,
+            friendData[friend.uid].accuracy
+          );
+        }
         if (friendMotionState[friend.uid]) friendMotionState[friend.uid].dirty = true;
-        scheduleFriendListRender();
-        updateStats();
+        scheduleFriendListRender(); updateStats();
       }
     });
     friendUnsubscribers.push(statusUnsub);
   });
 }
 
-// ==================== TRAIL ====================
 function recordTrailPoint(uid, lat, lng, mode = 'walk') {
   const now = Date.now();
   if (!friendTrailPoints[uid]) friendTrailPoints[uid] = [];
@@ -1681,24 +1387,16 @@ function recordTrailPoint(uid, lat, lng, mode = 'walk') {
   const last = arr[arr.length - 1];
   if (last && distanceBetween(last.lat, last.lng, lat, lng) < 5) return;
   arr.push({ lat, lng, t: now, mode });
-
   const cutoff = now - 30 * 60 * 1000;
   while (arr.length && arr[0].t < cutoff) arr.shift();
-
   if (arr.length < 2) return;
   const latlngs = arr.map(p => [p.lat, p.lng]);
   const color = colorHexFor(uid);
   const dashArray = mode === 'still' ? '1,8' : (mode === 'vehicle' ? 'none' : '2,6');
-
-  if (!friendTrails[uid]) {
-    friendTrails[uid] = L.polyline(latlngs, { color, weight: 3, opacity: 0.6, dashArray }).addTo(map);
-  } else {
-    friendTrails[uid].setLatLngs(latlngs);
-    friendTrails[uid].setStyle({ dashArray });
-  }
+  if (!friendTrails[uid]) friendTrails[uid] = L.polyline(latlngs, { color, weight: 3, opacity: 0.6, dashArray }).addTo(map);
+  else { friendTrails[uid].setLatLngs(latlngs); friendTrails[uid].setStyle({ dashArray }); }
 }
 
-// ==================== NOTIFICATIONS ====================
 function requestNotificationPermission() {
   if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
 }
@@ -1709,7 +1407,6 @@ function sendNotification(title, body) {
 function notifyFriendOnline(name) { sendNotification(`${esc(name)} متصل الآن`, 'بدأ بمشاركة موقعه'); }
 function notifyFriendMoved(name, dist) { sendNotification(`${esc(name)} يتحرك`, `تحرّك ${Math.round(dist)} متر`); }
 
-// ==================== HELPERS ====================
 function distanceBetween(lat1, lng1, lat2, lng2) {
   const R = 6371000;
   const dLat = (lat2 - lat1) * Math.PI / 180;
@@ -1718,18 +1415,15 @@ function distanceBetween(lat1, lng1, lat2, lng2) {
   return 2 * R * Math.asin(Math.sqrt(a));
 }
 function esc(s) {
-  return String(s ?? '').replace(/[&<>"']/g, c =>
-    ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 }
 
-// ==================== RENDER FRIENDS LIST ====================
 function renderFriendsList() {
   const list = document.getElementById('usersList');
   if (friendsList.length === 0) {
     list.innerHTML = '<div style="text-align:center; color:#64748b; font-size:13px; padding:20px;">لا يوجد أصدقاء. أضف صديقاً بالبريد.</div>';
     return;
   }
-
   list.innerHTML = friendsList.map(f => {
     const d = friendData[f.uid] || { online: false };
     const st = friendMotionState[f.uid] || { mode: 'still', speed: 0 };
@@ -1740,32 +1434,22 @@ function renderFriendsList() {
     const modeInf = modeInfo(st.mode);
     const kmh = Math.round((st.speed || 0) * 3.6);
     const isMoving = st.mode !== 'still' && st.speed > MODE_THRESHOLDS.STILL;
-
-    return `
-      <div class="user-card ${d.online ? '' : 'offline'} ${muted ? 'muted' : ''}" onclick="${hasLoc ? `focusFriend('${f.uid}')` : `showFriendInfo('${f.uid}')`}" id="fc-${f.uid}">
-        <div class="avatar" style="background:linear-gradient(135deg,${colorFor(f.uid)})">${esc(f.name).charAt(0).toUpperCase()}</div>
-        <div class="user-info">
-          <div class="user-name">
-            ${esc(f.name)}
-            ${d.online ? '<span class="online-badge" style="width:8px;height:8px;"></span>' : ''}
-            ${isMoving ? `<span style="display:inline-flex;">${ICONS[modeInf.icon]}</span>` : ''}
-          </div>
-          <div class="user-coords">
-            ${hasLoc ? `${d.lat.toFixed(4)}, ${d.lng.toFixed(4)}${isMoving ? ` · ${kmh} كم/س` : ''}` : 'لا يوجد موقع'}
-          </div>
-          <div class="user-time" title="${fullTime}">${d.online ? (isMoving ? `${modeInf.label} الآن` : 'متصل الآن') : `آخر ظهور: ${timeStr}`}</div>
-        </div>
-        <div class="user-actions">
-          ${hasLoc ? `<button class="icon-btn" onclick="event.stopPropagation(); routeTo('${f.uid}')" title="التوجيه"><svg><use href="#i-route"/></svg></button>` : ''}
-          <button class="icon-btn ${muted ? 'active' : ''}" onclick="toggleMuteFriend('${f.uid}', event)" title="${muted ? 'إلغاء الكتم' : 'كتم'}"><svg><use href="#i-${muted ? 'mute' : 'volume'}"/></svg></button>
-          <button class="icon-btn danger" onclick="event.stopPropagation(); removeFriend('${f.uid}')" title="حذف"><svg><use href="#i-trash"/></svg></button>
-        </div>
+    return `<div class="user-card ${d.online ? '' : 'offline'} ${muted ? 'muted' : ''}" onclick="${hasLoc ? `focusFriend('${f.uid}')` : `showFriendInfo('${f.uid}')`}" id="fc-${f.uid}">
+      <div class="avatar" style="background:linear-gradient(135deg,${colorFor(f.uid)})">${esc(f.name).charAt(0).toUpperCase()}</div>
+      <div class="user-info">
+        <div class="user-name">${esc(f.name)} ${d.online ? '<span class="online-badge" style="width:8px;height:8px;"></span>' : ''} ${isMoving ? `<span style="display:inline-flex;">${ICONS[modeInf.icon]}</span>` : ''}</div>
+        <div class="user-coords">${hasLoc ? `${d.lat.toFixed(4)}, ${d.lng.toFixed(4)}${isMoving ? ` · ${kmh} كم/س` : ''}` : 'لا يوجد موقع'}</div>
+        <div class="user-time" title="${fullTime}">${d.online ? (isMoving ? `${modeInf.label} الآن` : 'متصل الآن') : (hasLoc ? `آخر ظهور: ${timeStr}` : 'لم يشارك بعد')}</div>
       </div>
-    `;
+      <div class="user-actions">
+        ${hasLoc ? `<button class="icon-btn" onclick="event.stopPropagation(); routeTo('${f.uid}')" title="التوجيه"><svg><use href="#i-route"/></svg></button>` : ''}
+        <button class="icon-btn ${muted ? 'active' : ''}" onclick="toggleMuteFriend('${f.uid}', event)" title="${muted ? 'إلغاء الكتم' : 'كتم'}"><svg><use href="#i-${muted ? 'mute' : 'volume'}"/></svg></button>
+        <button class="icon-btn danger" onclick="event.stopPropagation(); removeFriend('${f.uid}')" title="حذف"><svg><use href="#i-trash"/></svg></button>
+      </div>
+    </div>`;
   }).join('');
 }
 
-// Show friend info popup even without location
 window.showFriendInfo = (uid) => {
   const f = friendsList.find(x => x.uid === uid);
   const d = friendData[uid];
@@ -1793,17 +1477,13 @@ window.focusFriend = (uid) => {
   const st = friendMotionState[uid];
   const target = st && st.currentLat != null ? [st.currentLat, st.currentLng] : [d.lat, d.lng];
   map.setView(target, 14, { animate: true });
-  
-  // Open popup on live or offline marker
   if (friendMarkers[uid]) friendMarkers[uid].openPopup();
   else if (friendOfflineMarkers[uid]) friendOfflineMarkers[uid].openPopup();
-  
   document.querySelectorAll('.user-card').forEach(c => c.classList.remove('active'));
   const el = document.getElementById(`fc-${uid}`);
   if (el) el.classList.add('active');
 };
 
-// ==================== ROUTING ====================
 window.routeTo = (uid) => {
   if (!myLocation) return toast('شغّل مشاركة موقعك أولاً', 'warning');
   const d = friendData[uid];
@@ -1814,17 +1494,10 @@ window.routeTo = (uid) => {
 function drawRoute(lat1, lng1, lat2, lng2, label) {
   clearRoute();
   document.getElementById('routingPanel').classList.remove('hidden');
-
   routingControl = L.Routing.control({
     waypoints: [L.latLng(lat1, lng1), L.latLng(lat2, lng2)],
     router: L.Routing.osrmv1({ serviceUrl: 'https://router.project-osrm.org/route/v1', profile: 'driving' }),
-    lineOptions: {
-      styles: [
-        { color: '#3b82f6', opacity: 0.9, weight: 6 },
-        { color: '#60a5fa', opacity: 0.5, weight: 12 }
-      ],
-      addWaypoints: false, extendToWaypoints: false
-    },
+    lineOptions: { styles: [{ color: '#3b82f6', opacity: 0.9, weight: 6 }, { color: '#60a5fa', opacity: 0.5, weight: 12 }], addWaypoints: false, extendToWaypoints: false },
     createMarker: (i, wp, n) => {
       if (i === 0) return L.marker(wp.latLng, { icon: makeIcon('#22c55e', 'أنا') });
       if (i === n - 1) return L.marker(wp.latLng, { icon: makeIcon('#ef4444', 'هدف') });
@@ -1832,15 +1505,12 @@ function drawRoute(lat1, lng1, lat2, lng2, label) {
     },
     fitSelectedRoutes: true, show: false, addWaypoints: false, routeWhileDragging: false
   }).addTo(map);
-
   routingControl.on('routesfound', (e) => {
     const r = e.routes[0];
     const dist = (r.summary.totalDistance / 1000).toFixed(2);
     const time = Math.round(r.summary.totalTime / 60);
-    document.getElementById('routeInfo').innerHTML =
-      `<span><svg><use href="#i-route"/></svg> ${dist} كم</span><span><svg><use href="#i-clock"/></svg> ${time} دقيقة</span><span><svg><use href="#i-target"/></svg> ${esc(label)}</span>`;
+    document.getElementById('routeInfo').innerHTML = `<span><svg><use href="#i-route"/></svg> ${dist} كم</span><span><svg><use href="#i-clock"/></svg> ${time} دقيقة</span><span><svg><use href="#i-target"/></svg> ${esc(label)}</span>`;
   });
-
   routingControl.on('routingerror', () => {
     document.getElementById('routeInfo').innerHTML = '<span style="color:#ef4444;"><svg><use href="#i-alert"/></svg> تعذر حساب المسار</span>';
   });
@@ -1856,26 +1526,17 @@ window.searchDestination = async () => {
   const q = document.getElementById('destSearch').value.trim();
   if (!q) return;
   if (!myLocation) return toast('شغّل مشاركة موقعك أولاً', 'warning');
-
   const coordMatch = q.match(/^(-?\d+\.?\d*)\s*[,\s]\s*(-?\d+\.?\d*)$/);
-  if (coordMatch) {
-    drawRoute(myLocation.lat, myLocation.lng, parseFloat(coordMatch[1]), parseFloat(coordMatch[2]), q);
-    return;
-  }
+  if (coordMatch) { drawRoute(myLocation.lat, myLocation.lng, parseFloat(coordMatch[1]), parseFloat(coordMatch[2]), q); return; }
   try {
     const viewbox = `${IRAQ_BOUNDS.getWest()},${IRAQ_BOUNDS.getNorth()},${IRAQ_BOUNDS.getEast()},${IRAQ_BOUNDS.getSouth()}`;
-    const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}&limit=1&viewbox=${viewbox}&bounded=1`, {
-      headers: { 'Accept': 'application/json' }
-    });
+    const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}&limit=1&viewbox=${viewbox}&bounded=1`, { headers: { 'Accept': 'application/json' } });
     const data = await res.json();
     if (data.length === 0) return toast('لم يتم العثور على الوجهة داخل العراق', 'warning');
     drawRoute(myLocation.lat, myLocation.lng, parseFloat(data[0].lat), parseFloat(data[0].lon), data[0].display_name.split(',')[0]);
-  } catch (err) {
-    toast('خطأ في البحث', 'error');
-  }
+  } catch (err) { toast('خطأ في البحث', 'error'); }
 };
 
-// ==================== MAP CONTROLS ====================
 window.goToMyLocation = () => {
   if (!myLocation) return toast('شغّل مشاركة موقعك أولاً', 'warning');
   map.setView([myLocation.lat, myLocation.lng], 14, { animate: true });
@@ -1895,23 +1556,18 @@ window.toggleAccuracyCircles = () => {
   localStorage.setItem('gps_accuracy', showAccuracyCircles ? '1' : '0');
   document.getElementById('accuracyBtn').classList.toggle('active', showAccuracyCircles);
   if (showAccuracyCircles && myLocation) updateMyMarker();
-  else if (!showAccuracyCircles && myAccuracyCircle) {
-    map.removeLayer(myAccuracyCircle); myAccuracyCircle = null;
-  }
+  else if (!showAccuracyCircles && myAccuracyCircle) { map.removeLayer(myAccuracyCircle); myAccuracyCircle = null; }
   Object.keys(friendData).forEach(uid => {
     if (showAccuracyCircles && friendData[uid].accuracy) {
       const st = friendMotionState[uid];
       const pos = st && st.currentLat != null ? [st.currentLat, st.currentLng] : [friendData[uid].lat, friendData[uid].lng];
       if (friendAccuracyCircles[uid]) friendAccuracyCircles[uid].setLatLng(pos).setRadius(friendData[uid].accuracy);
       else friendAccuracyCircles[uid] = L.circle(pos, { radius: friendData[uid].accuracy, color: '#8b5cf6', fillColor: '#8b5cf6', fillOpacity: 0.08, weight: 1 }).addTo(map);
-    } else if (friendAccuracyCircles[uid]) {
-      map.removeLayer(friendAccuracyCircles[uid]); delete friendAccuracyCircles[uid];
-    }
+    } else if (friendAccuracyCircles[uid]) { map.removeLayer(friendAccuracyCircles[uid]); delete friendAccuracyCircles[uid]; }
   });
   toast(showAccuracyCircles ? 'دوائر الدقة مفعلة' : 'دوائر الدقة معطلة', 'info', 1500);
 };
 
-// ==================== MEASUREMENT ====================
 window.toggleMeasure = () => {
   measureMode = !measureMode;
   document.getElementById('measureBtn').classList.toggle('active', measureMode);
@@ -1936,14 +1592,11 @@ map.on('click', (e) => {
     if (measureLine) map.removeLayer(measureLine);
     measureLine = L.polyline(measurePoints, { color: '#f59e0b', weight: 3, dashArray: '8,8' }).addTo(map);
     let total = 0;
-    for (let i = 1; i < measurePoints.length; i++) {
-      total += distanceBetween(measurePoints[i-1].lat, measurePoints[i-1].lng, measurePoints[i].lat, measurePoints[i].lng);
-    }
+    for (let i = 1; i < measurePoints.length; i++) total += distanceBetween(measurePoints[i-1].lat, measurePoints[i-1].lng, measurePoints[i].lat, measurePoints[i].lng);
     document.getElementById('measureInfo').textContent = total > 1000 ? `${(total/1000).toFixed(2)} كم` : `${Math.round(total)} م`;
   }
 });
 
-// ==================== PLACES ====================
 window.saveCurrentPlace = () => {
   if (!myLocation) return toast('شغّل مشاركة موقعك أولاً', 'warning');
   const name = document.getElementById('placeName').value.trim();
@@ -1961,13 +1614,11 @@ function renderPlaces() {
     list.innerHTML = '<div style="text-align:center; color:#64748b; font-size:11px; padding:8px;">لا توجد أماكن محفوظة</div>';
     return;
   }
-  list.innerHTML = places.map(p => `
-    <div class="place-item" onclick="goToPlace(${p.id})">
-      <svg><use href="#i-pin"/></svg>
-      <span class="place-name">${esc(p.name)}</span>
-      <button class="icon-btn danger" onclick="event.stopPropagation(); deletePlace(${p.id})" style="width:24px;height:24px;"><svg><use href="#i-x"/></svg></button>
-    </div>
-  `).join('');
+  list.innerHTML = places.map(p => `<div class="place-item" onclick="goToPlace(${p.id})">
+    <svg><use href="#i-pin"/></svg>
+    <span class="place-name">${esc(p.name)}</span>
+    <button class="icon-btn danger" onclick="event.stopPropagation(); deletePlace(${p.id})" style="width:24px;height:24px;"><svg><use href="#i-x"/></svg></button>
+  </div>`).join('');
 }
 
 window.goToPlace = (id) => {
@@ -1975,9 +1626,7 @@ window.goToPlace = (id) => {
   if (!p) return;
   map.setView([p.lat, p.lng], 15, { animate: true });
   L.marker([p.lat, p.lng], { icon: makeIcon('#f59e0b', '★') }).addTo(map).bindPopup(`<b>${esc(p.name)}</b>`).openPopup();
-  if (myLocation && confirm(`هل تريد رسم مسار إلى "${p.name}"؟`)) {
-    drawRoute(myLocation.lat, myLocation.lng, p.lat, p.lng, p.name);
-  }
+  if (myLocation && confirm(`هل تريد رسم مسار إلى "${p.name}"؟`)) drawRoute(myLocation.lat, myLocation.lng, p.lat, p.lng, p.name);
 };
 
 window.deletePlace = (id) => {
@@ -1986,7 +1635,6 @@ window.deletePlace = (id) => {
   renderPlaces();
 };
 
-// ==================== EXPORT & FULLSCREEN ====================
 window.exportMapImage = async () => {
   toast('جاري إنشاء الصورة...', 'info', 2000);
   try {
@@ -1997,9 +1645,7 @@ window.exportMapImage = async () => {
     link.href = canvas.toDataURL('image/png');
     link.click();
     toast('تم حفظ الصورة', 'success');
-  } catch (err) {
-    toast('فشل التصدير: ' + err.message, 'error');
-  }
+  } catch (err) { toast('فشل التصدير: ' + err.message, 'error'); }
 };
 
 window.toggleFullscreen = () => {
@@ -2007,7 +1653,6 @@ window.toggleFullscreen = () => {
   else document.exitFullscreen();
 };
 
-// ==================== KEYBOARD ====================
 document.addEventListener('keydown', (e) => {
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
   if (e.key === 'f' || e.key === 'F') toggleFullscreen();
@@ -2023,12 +1668,7 @@ document.addEventListener('keydown', (e) => {
 function makeIcon(color, label) {
   return L.divIcon({
     className: 'custom-marker',
-    html: `<div style="
-      width:36px; height:36px; border-radius:50% 50% 50% 0;
-      background:${color}; transform:rotate(-45deg);
-      border:3px solid #fff; box-shadow:0 4px 12px rgba(0,0,0,0.5);
-      display:flex; align-items:center; justify-content:center;
-    "><span style="transform:rotate(45deg); font-weight:700; color:#fff; font-size:12px; font-family:inherit;">${label}</span></div>`,
+    html: `<div style="width:36px; height:36px; border-radius:50% 50% 50% 0; background:${color}; transform:rotate(-45deg); border:3px solid #fff; box-shadow:0 4px 12px rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center;"><span style="transform:rotate(45deg); font-weight:700; color:#fff; font-size:12px; font-family:inherit;">${label}</span></div>`,
     iconSize: [36, 36], iconAnchor: [18, 36], popupAnchor: [0, -36]
   });
 }
@@ -2042,6 +1682,7 @@ document.getElementById('toggleSidebar').addEventListener('click', function() {
 
 function cleanup() {
   if (watchId) { navigator.geolocation.clearWatch(watchId); watchId = null; isSharing = false; }
+  if (presenceUnsub) { presenceUnsub(); presenceUnsub = null; }
   friendUnsubscribers.forEach(fn => fn()); friendUnsubscribers = [];
   Object.values(friendMarkers).forEach(m => { if (m) map.removeLayer(m); });
   Object.values(friendOfflineMarkers).forEach(m => { if (m) map.removeLayer(m); });
@@ -2061,16 +1702,11 @@ updateCompass();
 
 map.on('moveend', () => {
   const c = map.getCenter();
-  if (IRAQ_BOUNDS.contains(c)) {
-    localStorage.setItem('gps_last_view', JSON.stringify({ lat: c.lat, lng: c.lng, zoom: map.getZoom() }));
-  }
+  if (IRAQ_BOUNDS.contains(c)) localStorage.setItem('gps_last_view', JSON.stringify({ lat: c.lat, lng: c.lng, zoom: map.getZoom() }));
 });
 try {
   const lv = JSON.parse(localStorage.getItem('gps_last_view') || 'null');
-  if (lv) {
-    const ll = L.latLng(lv.lat, lv.lng);
-    if (IRAQ_BOUNDS.contains(ll)) map.setView(ll, lv.zoom);
-  }
+  if (lv) { const ll = L.latLng(lv.lat, lv.lng); if (IRAQ_BOUNDS.contains(ll)) map.setView(ll, lv.zoom); }
 } catch (e) {}
 </script>
 </body>
