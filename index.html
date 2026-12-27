@@ -57,7 +57,7 @@ html, body {
 #map { position: absolute; inset: 0; z-index: 1; touch-action: none; }
 .svg-icon { width: 1em; height: 1em; display: inline-block; vertical-align: middle; }
 
-.icon-btn, .btn, .user-card, .map-ctrl-btn, .auth-tab, .layer-option, .stat-chip, .toggle-btn {
+.icon-btn, .btn, .user-card, .map-ctrl-btn, .auth-tab, .layer-option, .stat-chip, .toggle-btn, .rp-btn, .route-option {
   -webkit-tap-highlight-color: transparent;
   -webkit-user-select: none; user-select: none;
   -webkit-touch-callout: none;
@@ -177,13 +177,112 @@ input::placeholder { color: var(--text-4); font-weight: 400; }
 .compass-speed { font-size: 11px; color: var(--text-2); margin-top: 6px; font-family: 'SF Mono', monospace; font-weight: 600; }
 .compass-heading { font-size: 10px; color: var(--blue-400); font-weight: 600; }
 
-.routing-panel { position: absolute; bottom: 20px; bottom: max(20px, env(safe-area-inset-bottom)); left: 20px; z-index: 1000; background: var(--surface-3); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid var(--border-2); border-radius: var(--r-xl); padding: 16px; min-width: 300px; box-shadow: var(--shadow-xl); animation: slideInUp 0.3s ease; }
-@keyframes slideInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-.routing-panel h4 { font-size: 13px; font-weight: 700; color: var(--blue-400); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-.routing-panel h4 svg { width: 15px; height: 15px; }
-.route-info { font-size: 12px; color: var(--text-2); margin-top: 10px; display: flex; gap: 12px; flex-wrap: wrap; }
-.route-info span { display: flex; align-items: center; gap: 5px; background: rgba(59, 130, 246, 0.1); padding: 4px 10px; border-radius: var(--r-full); border: 1px solid var(--border-1); font-weight: 600; }
-.route-info svg { width: 12px; height: 12px; color: var(--blue-400); }
+/* ✅ شريط المسار الصغير (لا يعيق الخريطة) */
+.routing-panel {
+  position: absolute;
+  bottom: 14px; bottom: max(14px, env(safe-area-inset-bottom));
+  left: 50%; transform: translateX(-50%);
+  z-index: 1000;
+  background: var(--surface-3);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-full);
+  padding: 6px;
+  display: flex; align-items: center; gap: 6px;
+  box-shadow: var(--shadow-xl);
+  animation: slideInUp 0.3s ease;
+  max-width: 92vw;
+}
+@keyframes slideInUp { from { opacity: 0; transform: translate(-50%, 20px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+.routing-panel .rp-btn {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-2);
+  background: rgba(59, 130, 246, 0.12);
+  color: var(--blue-400);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--t-base);
+  flex-shrink: 0;
+}
+.routing-panel .rp-btn svg { width: 17px; height: 17px; }
+.routing-panel .rp-btn:hover { background: var(--blue-500); color: #fff; border-color: transparent; transform: scale(1.08); }
+.routing-panel .rp-btn.danger { color: var(--red-500); background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.3); }
+.routing-panel .rp-btn.danger:hover { background: var(--red-500); color: #fff; }
+.routing-panel .rp-btn.active { background: var(--grad-primary); color: #fff; border-color: transparent; box-shadow: var(--shadow-glow-blue); }
+
+.routing-panel .rp-info {
+  display: flex; align-items: center; gap: 6px;
+  padding: 0 10px;
+  font-size: 12px; font-weight: 700;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+.routing-panel .rp-info b { color: var(--blue-400); font-size: 13px; }
+.routing-panel .rp-info .rp-sep { color: var(--text-5); }
+
+/* ✅ قائمة خيارات المسار المتعددة */
+.route-options {
+  position: absolute;
+  bottom: 64px; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 50px);
+  left: 50%; transform: translateX(-50%);
+  z-index: 1000;
+  background: var(--surface-3);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-lg);
+  padding: 8px;
+  box-shadow: var(--shadow-xl);
+  display: flex; flex-direction: column; gap: 6px;
+  min-width: 260px;
+  max-width: 92vw;
+  max-height: 50vh;
+  overflow-y: auto;
+  animation: slideInUp 0.25s ease;
+}
+.route-options.hidden { display: none !important; }
+
+.route-option {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: rgba(11, 17, 32, 0.6);
+  border: 1px solid var(--border-1);
+  cursor: pointer;
+  transition: all var(--t-base);
+  font-size: 12px; font-weight: 600;
+  color: var(--text-2);
+}
+.route-option:hover { background: rgba(59, 130, 246, 0.15); border-color: var(--border-3); color: var(--text-1); }
+.route-option.active { background: var(--grad-primary); color: #fff; border-color: transparent; box-shadow: var(--shadow-glow-blue); }
+
+.route-option .ro-badge {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(59, 130, 246, 0.15);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-weight: 800; font-size: 12px;
+  color: var(--blue-400);
+}
+.route-option.active .ro-badge { background: rgba(255,255,255,0.2); color: #fff; }
+.route-option .ro-body { flex: 1; min-width: 0; }
+.route-option .ro-title { font-weight: 800; font-size: 13px; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.route-option .ro-meta { font-size: 11px; color: var(--text-3); display: flex; gap: 8px; }
+.route-option.active .ro-meta { color: rgba(255,255,255,0.85); }
+.route-option .ro-tag {
+  font-size: 9px; font-weight: 800; padding: 2px 6px;
+  border-radius: var(--r-full);
+  background: rgba(34, 197, 94, 0.2); color: var(--green-500);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  flex-shrink: 0;
+}
+.route-option.active .ro-tag { background: rgba(255,255,255,0.25); color: #fff; border-color: transparent; }
 
 .toast-container { position: fixed; top: 90px; top: max(90px, calc(env(safe-area-inset-top) + 70px)); left: 50%; transform: translateX(-50%); z-index: 5000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; max-width: 92vw; }
 .toast { background: var(--surface-3); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid var(--border-2); border-radius: var(--r-lg); padding: 12px 18px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-xl); animation: slideDown 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); display: flex; align-items: center; gap: 10px; min-width: 240px; pointer-events: auto; position: relative; overflow: hidden; }
@@ -298,7 +397,6 @@ input::placeholder { color: var(--text-4); font-weight: 400; }
   .sidebar { width: 85%; max-width: 320px; top: 60px; }
   .toggle-btn { right: 12px; top: 70px; top: calc(max(10px, env(safe-area-inset-top)) + 54px); }
   .toggle-btn.collapsed { right: 12px; }
-  .routing-panel { left: 10px; right: 10px; bottom: 10px; bottom: max(10px, env(safe-area-inset-bottom)); min-width: auto; }
   .map-controls { top: 70px; top: calc(max(10px, env(safe-area-inset-top)) + 54px); left: 10px; }
   .layer-menu { top: 70px; top: calc(max(10px, env(safe-area-inset-top)) + 54px); left: 56px; }
   .auth-card { padding: 32px 24px; }
@@ -315,6 +413,12 @@ input::placeholder { color: var(--text-4); font-weight: 400; }
   .avatar { width: 38px; height: 38px; font-size: 14px; }
   .toast { min-width: auto; width: auto; font-size: 12px; padding: 10px 14px; }
   .measure-banner { left: 10px; right: 10px; transform: none; top: calc(max(10px, env(safe-area-inset-top)) + 54px); font-size: 12px; padding: 8px 12px; }
+
+  /* ✅ الشريط الصغير على الجوال */
+  .routing-panel { bottom: 10px; bottom: max(10px, env(safe-area-inset-bottom)); padding: 5px; gap: 4px; }
+  .routing-panel .rp-btn { width: 40px; height: 40px; }
+  .routing-panel .rp-info { font-size: 11px; max-width: 140px; padding: 0 6px; }
+  .route-options { bottom: 60px; bottom: calc(max(10px, env(safe-area-inset-bottom)) + 54px); min-width: 200px; padding: 6px; }
 }
 @media (max-width: 380px) {
   .user-actions { gap: 3px; }
@@ -474,12 +578,21 @@ input::placeholder { color: var(--text-4); font-weight: 400; }
   </div>
 </div>
 
+<!-- ✅ قائمة خيارات المسار المتعددة -->
+<div class="route-options hidden" id="routeOptions"></div>
+
+<!-- ✅ شريط المسار الصغير -->
 <div class="routing-panel hidden" id="routingPanel">
-  <h4><svg><use href="#i-route"/></svg> المسار إلى الوجهة</h4>
-  <input type="text" id="destSearch" placeholder="ابحث عن وجهة أو إحداثيات">
-  <button class="btn btn-primary btn-sm" style="width:100%; margin-bottom:10px;" onclick="searchDestination()"><svg><use href="#i-search"/></svg> بحث</button>
-  <button class="btn btn-danger btn-sm" style="width:100%;" onclick="clearRoute()"><svg><use href="#i-x"/></svg> إلغاء المسار</button>
-  <div class="route-info" id="routeInfo"></div>
+  <button class="rp-btn" id="rpOptionsBtn" onclick="toggleRouteOptions()" title="خيارات المسار">
+    <svg><use href="#i-route"/></svg>
+  </button>
+  <div class="rp-info" id="rpInfo">—</div>
+  <button class="rp-btn" onclick="recalculateRoute()" title="إعادة الحساب">
+    <svg><use href="#i-search"/></svg>
+  </button>
+  <button class="rp-btn danger" onclick="clearRoute()" title="إلغاء المسار">
+    <svg><use href="#i-x"/></svg>
+  </button>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -639,6 +752,13 @@ let measureMode = false, measurePoints = [], measureLine = null, measureMarkers 
 let mySpeed = 0, myHeading = 0;
 let presenceUnsub = null;
 let routingPanelVisible = false;
+
+// ✅ حالة المسار
+let routeAlternatives = [];
+let routeActiveIndex = 0;
+let routeOptionsVisible = false;
+let routeDestination = null;
+let routeLineRef = null;
 
 const ANIM_DURATION = 700;
 const MODE_THRESHOLDS = { STILL: 0.5, WALK: 2.5, RUN: 6, VEHICLE: 25 };
@@ -1110,7 +1230,7 @@ function updateCompass() {
   if (headEl) headEl.textContent = `${Math.round(myHeading || 0)}°`;
 }
 
-// ================= إضافة صديق (محسّنة) =================
+// ================= إضافة صديق =================
 window.addFriend = async () => {
   const emailInput = document.getElementById('friendEmail');
   const email = emailInput.value.trim().toLowerCase();
@@ -1123,7 +1243,6 @@ window.addFriend = async () => {
   if (btn) { btn.innerHTML = '<div class="spinner"></div>'; btn.disabled = true; }
 
   try {
-    // 1) البحث عن المستخدم بالبريد
     const usersSnap = await get(ref(db, 'users'));
     if (!usersSnap.exists()) {
       toast('لا يوجد مستخدمون مسجّلون بعد', 'warning');
@@ -1148,14 +1267,12 @@ window.addFriend = async () => {
       return;
     }
 
-    // 2) التحقق من عدم الإضافة المسبقة
     const existingSnap = await get(ref(db, `friends/${currentUser.uid}/${friendUid}`));
     if (existingSnap.exists()) {
       toast('هذا الصديق مضاف مسبقاً', 'warning');
       return;
     }
 
-    // 3) كتابة العلاقة الثنائية + الإشعار (set منفصلة)
     await set(ref(db, `friends/${currentUser.uid}/${friendUid}`), {
       name: friendName,
       email: email,
@@ -1175,11 +1292,9 @@ window.addFriend = async () => {
       read: false
     });
 
-    // 4) تفريغ الحقل + إشعار
     emailInput.value = '';
     toast(`تمت إضافة ${esc(friendName)} بنجاح ✓`, 'success', 3000);
 
-    // 5) التأكد من ظهوره (المستمع الحي سيتكفل، لكن نتحقق)
     setTimeout(() => {
       if (!friendsList.some(f => f.uid === friendUid)) {
         console.warn('friend not visible yet, retrying loadFriends');
@@ -1297,7 +1412,7 @@ function redrawFriendTrail(uid) {
   }
 }
 
-// ================= تحميل الأصدقاء (باستخدام onValue) =================
+// ================= تحميل الأصدقاء =================
 function loadFriends() {
   unsubscribeAllFriends();
   if (friendsListUnsub) { try { friendsListUnsub(); } catch(e){} friendsListUnsub = null; }
@@ -1306,7 +1421,6 @@ function loadFriends() {
     friendsList = [];
     if (snap.exists()) snap.forEach(c => friendsList.push({ uid: c.key, ...c.val() }));
 
-    // إلغاء مستمعي الأصدقاء المحذوفين
     Object.keys(friendUnsubsMap).forEach(uid => {
       if (!friendsList.some(f => f.uid === uid)) {
         unsubscribeFriend(uid);
@@ -1477,11 +1591,6 @@ window.focusFriend = (uid) => {
   }
 };
 
-window.toggleRoutingPanel = () => {
-  routingPanelVisible = !routingPanelVisible;
-  document.getElementById('routingPanel').classList.toggle('hidden', !routingPanelVisible);
-};
-
 window.routeTo = (uid) => {
   const d = friendData[uid];
   if (!d || d.lat == null) { toast('الصديق ليس لديه موقع', 'warning'); return; }
@@ -1489,34 +1598,150 @@ window.routeTo = (uid) => {
   startRoute(myLocation.lat, myLocation.lng, d.lat, d.lng);
 };
 
+// ================= المسار: خيارات متعددة =================
 function startRoute(fromLat, fromLng, toLat, toLng) {
+  routeDestination = { lat: toLat, lng: toLng };
+
   if (routingControl) { map.removeControl(routingControl); routingControl = null; }
+  if (routeLineRef) { map.removeLayer(routeLineRef); routeLineRef = null; }
+
+  routeAlternatives = [];
+  routeActiveIndex = 0;
+  routeOptionsVisible = false;
+  document.getElementById('routeOptions').classList.add('hidden');
+  document.getElementById('rpOptionsBtn').classList.remove('active');
+
   routingControl = L.Routing.control({
     waypoints: [L.latLng(fromLat, fromLng), L.latLng(toLat, toLng)],
     routeWhileDragging: false,
     show: false,
     addWaypoints: false,
     fitSelectedRoutes: true,
+    alternatives: true,
+    useInstructions: false,
     lineOptions: { styles: [{ color: '#3b82f6', weight: 5, opacity: 0.8 }] }
   }).addTo(map);
+
   routingControl.on('routesfound', (e) => {
-    const route = e.routes[0];
-    const dist = route.summary.totalDistance / 1000;
-    const time = Math.round(route.summary.totalTime / 60);
-    document.getElementById('routeInfo').innerHTML = `
-      <span><svg><use href="#i-route"/></svg> ${dist.toFixed(1)} كم</span>
-      <span><svg><use href="#i-clock"/></svg> ${time} دقيقة</span>
-    `;
+    routeAlternatives = e.routes || [];
+    if (!routeAlternatives.length) {
+      toast('لم يتم العثور على مسار', 'error');
+      return;
+    }
+
+    routeAlternatives.sort((a, b) => a.summary.totalTime - b.summary.totalTime);
+    routeActiveIndex = 0;
+
+    document.getElementById('routingPanel').classList.remove('hidden');
+    renderRouteOptions();
+    applyActiveRoute();
+    toast(`تم العثور على ${routeAlternatives.length} مسار — الأسرع مُختار`, 'success', 2500);
   });
+
+  routingControl.on('routingerror', (e) => {
+    console.error('routing error:', e);
+    toast('فشل حساب المسار — تحقق من الاتصال', 'error', 4000);
+  });
+
   document.getElementById('routingPanel').classList.remove('hidden');
   routingPanelVisible = true;
 }
 
+function renderRouteOptions() {
+  const box = document.getElementById('routeOptions');
+  if (!box) return;
+  if (!routeAlternatives.length) { box.classList.add('hidden'); return; }
+
+  box.innerHTML = routeAlternatives.map((r, i) => {
+    const dist = (r.summary.totalDistance / 1000).toFixed(1);
+    const mins = Math.round(r.summary.totalTime / 60);
+    const isFastest = i === 0;
+    const isActive = i === routeActiveIndex;
+    let label = `المسار ${i + 1}`;
+    try {
+      if (r.name) label = r.name;
+    } catch(e) {}
+    return `
+      <div class="route-option ${isActive ? 'active' : ''}" onclick="selectRoute(${i})">
+        <div class="ro-badge">${i + 1}</div>
+        <div class="ro-body">
+          <div class="ro-title">${esc(label)}</div>
+          <div class="ro-meta">
+            <span>🕒 ${mins} د</span>
+            <span>📏 ${dist} كم</span>
+          </div>
+        </div>
+        ${isFastest ? '<div class="ro-tag">الأسرع</div>' : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+window.selectRoute = (idx) => {
+  if (idx < 0 || idx >= routeAlternatives.length) return;
+  routeActiveIndex = idx;
+  applyActiveRoute();
+  renderRouteOptions();
+  toast(`تم اختيار المسار ${idx + 1}`, 'info', 1500);
+};
+
+function applyActiveRoute() {
+  const r = routeAlternatives[routeActiveIndex];
+  if (!r) return;
+
+  const dist = (r.summary.totalDistance / 1000).toFixed(1);
+  const mins = Math.round(r.summary.totalTime / 60);
+  const info = document.getElementById('rpInfo');
+  if (info) {
+    info.innerHTML = `<b>${mins} د</b><span class="rp-sep">·</span><b>${dist} كم</b>`;
+  }
+
+  // رسم المسار المختار كخط أزرق
+  if (routeLineRef) { map.removeLayer(routeLineRef); routeLineRef = null; }
+  if (r.coordinates && r.coordinates.length) {
+    routeLineRef = L.polyline(r.coordinates, {
+      color: '#3b82f6', weight: 5, opacity: 0.85
+    }).addTo(map);
+    routeLineRef.bringToFront();
+    map.fitBounds(routeLineRef.getBounds(), { padding: [40, 40], animate: true });
+  }
+}
+
+window.toggleRouteOptions = () => {
+  routeOptionsVisible = !routeOptionsVisible;
+  document.getElementById('routeOptions').classList.toggle('hidden', !routeOptionsVisible);
+  document.getElementById('rpOptionsBtn').classList.toggle('active', routeOptionsVisible);
+};
+
+window.recalculateRoute = () => {
+  if (!routeDestination || !myLocation) { toast('لا توجد وجهة لحسابها', 'warning'); return; }
+  startRoute(myLocation.lat, myLocation.lng, routeDestination.lat, routeDestination.lng);
+  toast('جاري إعادة الحساب...', 'info', 1500);
+};
+
 window.clearRoute = () => {
   if (routingControl) { map.removeControl(routingControl); routingControl = null; }
-  document.getElementById('routeInfo').innerHTML = '';
+  if (routeLineRef) { map.removeLayer(routeLineRef); routeLineRef = null; }
+  routeAlternatives = [];
+  routeActiveIndex = 0;
+  routeDestination = null;
+  routeOptionsVisible = false;
   document.getElementById('routingPanel').classList.add('hidden');
+  document.getElementById('routeOptions').classList.add('hidden');
+  const info = document.getElementById('rpInfo');
+  if (info) info.textContent = '—';
+  const optBtn = document.getElementById('rpOptionsBtn');
+  if (optBtn) optBtn.classList.remove('active');
   routingPanelVisible = false;
+};
+
+window.toggleRoutingPanel = () => {
+  if (!routeAlternatives.length) {
+    toast('اختر صديقاً واتبع "التوجيه إليه" أو احفظ مكاناً', 'info', 3000);
+    return;
+  }
+  routingPanelVisible = !routingPanelVisible;
+  document.getElementById('routingPanel').classList.toggle('hidden', !routingPanelVisible);
 };
 
 // ================= التنظيف =================
@@ -1532,6 +1757,7 @@ function cleanup() {
   friendMarkers = {}; friendOfflineMarkers = {}; friendAccuracyCircles = {};
   friendTrails = {}; friendTrailPoints = {}; friendData = {}; friendMotionState = {};
   friendsList = [];
+  clearRoute();
 }
 
 // ================= دوال مساعدة =================
@@ -1647,28 +1873,6 @@ window.deletePlace = (id) => {
   places = places.filter(p => p.id !== id);
   localStorage.setItem('gps_places', JSON.stringify(places));
   renderPlaces();
-};
-
-window.searchDestination = async () => {
-  const q = document.getElementById('destSearch').value.trim();
-  if (!q) return toast('أدخل وجهة', 'warning');
-  const m = q.match(/^(-?\d+(\.\d+)?)\s*[, ]\s*(-?\d+(\.\d+)?)$/);
-  if (m) {
-    const lat = parseFloat(m[1]), lng = parseFloat(m[3]);
-    if (!myLocation) return toast('حدد موقعك أولاً', 'warning');
-    startRoute(myLocation.lat, myLocation.lng, lat, lng);
-    return;
-  }
-  try {
-    const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}&limit=1`);
-    const arr = await res.json();
-    if (!arr.length) return toast('لم يتم العثور على الوجهة', 'warning');
-    const lat = parseFloat(arr[0].lat), lng = parseFloat(arr[0].lon);
-    if (!myLocation) return toast('حدد موقعك أولاً', 'warning');
-    startRoute(myLocation.lat, myLocation.lng, lat, lng);
-  } catch (e) {
-    toast('فشل البحث', 'error');
-  }
 };
 
 document.getElementById('toggleSidebar').addEventListener('click', () => {
