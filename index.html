@@ -57,7 +57,6 @@ html, body {
 #map { position: absolute; inset: 0; z-index: 1; touch-action: none; }
 .svg-icon { width: 1em; height: 1em; display: inline-block; vertical-align: middle; }
 
-/* ✅ FIX: منع تحديد النص واللمس الطويل على العناصر التفاعلية */
 .icon-btn, .btn, .user-card, .map-ctrl-btn, .auth-tab, .layer-option, .stat-chip, .toggle-btn {
   -webkit-tap-highlight-color: transparent;
   -webkit-user-select: none; user-select: none;
@@ -116,6 +115,7 @@ input::placeholder { color: var(--text-4); font-weight: 400; }
 .btn::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 50%); opacity: 0; transition: opacity var(--t-base); pointer-events: none; }
 .btn:hover::before { opacity: 1; }
 .btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
 .btn-primary { background: var(--grad-primary); box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35), inset 0 1px 0 rgba(255,255,255,0.15); }
 .btn-primary:hover { box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5), inset 0 1px 0 rgba(255,255,255,0.2); transform: translateY(-1px); }
 .btn-success { background: var(--grad-success); box-shadow: 0 4px 14px rgba(34, 197, 94, 0.35), inset 0 1px 0 rgba(255,255,255,0.15); }
@@ -244,7 +244,6 @@ input::placeholder { color: var(--text-4); font-weight: 400; }
 .live-marker .mode-badge svg { width: 11px; height: 11px; }
 .live-marker.moving .mode-badge { opacity: 1; }
 
-/* ✅ FIX: العناصر الزخرفية لا تعترض اللمس */
 .live-marker .pulse-ring,
 .live-marker .heading-arrow,
 .live-marker .speed-bubble,
@@ -306,7 +305,6 @@ input::placeholder { color: var(--text-4); font-weight: 400; }
   .auth-logo { width: 60px; height: 60px; }
   .auth-logo svg { width: 32px; height: 32px; }
 
-  /* ✅ FIX: أزرار لمس كبيرة + منع تكبير iOS عند التركيز */
   .icon-btn, .map-ctrl-btn { min-width: 44px; min-height: 44px; }
   .map-ctrl-btn { width: 44px; height: 44px; }
   .user-actions .icon-btn { min-width: 40px; min-height: 40px; width: 40px; height: 40px; }
@@ -457,7 +455,7 @@ input::placeholder { color: var(--text-4); font-weight: 400; }
   <div class="section">
     <div class="section-title">إضافة صديق</div>
     <input type="email" id="friendEmail" placeholder="بريد الصديق الإلكتروني" autocomplete="off">
-    <button class="btn btn-primary" onclick="addFriend()"><svg><use href="#i-plus"/></svg> إضافة صديق</button>
+    <button class="btn btn-primary" id="addFriendBtn" onclick="addFriend()"><svg><use href="#i-plus"/></svg> إضافة صديق</button>
     <div style="font-size:11px; color:#64748b; margin-top:10px; line-height:1.6; font-weight:500;">
       سيظهر صديقك على الخريطة تلقائياً ويتم إشعاره.
     </div>
@@ -631,9 +629,8 @@ let watchId = null, isSharing = false;
 let friendMarkers = {}, friendOfflineMarkers = {}, friendAccuracyCircles = {};
 let friendTrails = {}, friendTrailPoints = {}, friendData = {}, friendMotionState = {};
 let routingControl = null, friendsList = [];
-
-// ✅ FIX: مستمعون لكل صديق على حدة بدل مصفوفة مسطّحة
 let friendUnsubsMap = {};
+let friendsListUnsub = null;
 
 let mutedFriends = new Set(JSON.parse(localStorage.getItem('gps_muted') || '[]'));
 let showAccuracyCircles = localStorage.getItem('gps_accuracy') === '1';
@@ -646,7 +643,6 @@ let routingPanelVisible = false;
 const ANIM_DURATION = 700;
 const MODE_THRESHOLDS = { STILL: 0.5, WALK: 2.5, RUN: 6, VEHICLE: 25 };
 
-// ✅ FIX: دوال إلغاء المستمعين
 function unsubscribeFriend(uid) {
   const arr = friendUnsubsMap[uid];
   if (arr) { arr.forEach(fn => { try { fn(); } catch(e){} }); }
@@ -684,7 +680,6 @@ function ensureMotionState(uid) {
   return friendMotionState[uid];
 }
 function updateFriendPosition(uid, lat, lng, name, online, accuracy) {
-  // ✅ FIX: تجاهل إذا كان الصديق مكتوماً أو محذوفاً
   if (mutedFriends.has(uid) || !isFriendStillExists(uid)) return;
   const st = ensureMotionState(uid);
   if (st.currentLat == null) {
@@ -711,7 +706,6 @@ function updateFriendPosition(uid, lat, lng, name, online, accuracy) {
 function animateFriendMarker(uid) {
   const st = friendMotionState[uid];
   if (!st || !st.animating) { if (st) st.rafId = null; return; }
-  // ✅ FIX: إيقاف التحريك إذا حُذف/كُتم الصديق
   if (mutedFriends.has(uid) || !isFriendStillExists(uid)) {
     st.animating = false; st.rafId = null; return;
   }
@@ -947,10 +941,12 @@ onAuthStateChanged(auth, async (user) => {
     currentUser = user;
     const snap = await get(ref(db, `users/${user.uid}`));
     userProfile = snap.exists() ? snap.val() : { name: user.displayName || 'مستخدم', email: user.email };
+    if (!userProfile.email) userProfile.email = user.email || '';
+    if (!userProfile.name) userProfile.name = user.displayName || 'مستخدم';
     document.getElementById('authScreen').classList.add('hidden');
     document.getElementById('meName').textContent = userProfile.name;
     document.getElementById('meAvatar').textContent = userProfile.name.charAt(0).toUpperCase();
-    await loadFriends();
+    loadFriends();
     renderPlaces();
     startPresenceHeartbeat();
     requestNotificationPermission();
@@ -1114,26 +1110,94 @@ function updateCompass() {
   if (headEl) headEl.textContent = `${Math.round(myHeading || 0)}°`;
 }
 
+// ================= إضافة صديق (محسّنة) =================
 window.addFriend = async () => {
-  const email = document.getElementById('friendEmail').value.trim().toLowerCase();
+  const emailInput = document.getElementById('friendEmail');
+  const email = emailInput.value.trim().toLowerCase();
   if (!email) return toast('أدخل بريد الصديق', 'warning');
-  const usersSnap = await get(ref(db, 'users'));
-  if (!usersSnap.exists()) return toast('لا يوجد مستخدمون بعد', 'warning');
-  let friendUid = null, friendName = null;
-  usersSnap.forEach(child => {
-    const u = child.val();
-    if (u.email && u.email.toLowerCase() === email) { friendUid = child.key; friendName = u.name; }
-  });
-  if (!friendUid) return toast('لا يوجد مستخدم بهذا البريد', 'error');
-  if (friendUid === currentUser.uid) return toast('لا يمكن إضافة نفسك!', 'warning');
-  const updates = {};
-  updates[`friends/${currentUser.uid}/${friendUid}`] = { name: friendName, email, addedAt: serverTimestamp() };
-  updates[`friends/${friendUid}/${currentUser.uid}`] = { name: userProfile.name, email: userProfile.email.toLowerCase(), addedAt: serverTimestamp() };
-  updates[`notifications/${friendUid}`] = { type: 'friend_added', from: currentUser.uid, fromName: userProfile.name, fromEmail: userProfile.email.toLowerCase(), at: serverTimestamp(), read: false };
-  await update(ref(db), updates);
-  document.getElementById('friendEmail').value = '';
-  await loadFriends();
-  toast(`تمت إضافة ${esc(friendName)} — وتم إشعاره`, 'success');
+  if (!currentUser) return toast('يجب تسجيل الدخول أولاً', 'error');
+  if (!email.includes('@')) return toast('بريد غير صحيح', 'warning');
+
+  const btn = document.getElementById('addFriendBtn');
+  const originalText = btn ? btn.innerHTML : '';
+  if (btn) { btn.innerHTML = '<div class="spinner"></div>'; btn.disabled = true; }
+
+  try {
+    // 1) البحث عن المستخدم بالبريد
+    const usersSnap = await get(ref(db, 'users'));
+    if (!usersSnap.exists()) {
+      toast('لا يوجد مستخدمون مسجّلون بعد', 'warning');
+      return;
+    }
+
+    let friendUid = null, friendName = null;
+    usersSnap.forEach(child => {
+      const u = child.val();
+      if (u && u.email && String(u.email).trim().toLowerCase() === email) {
+        friendUid = child.key;
+        friendName = u.name || 'مستخدم';
+      }
+    });
+
+    if (!friendUid) {
+      toast('لا يوجد مستخدم بهذا البريد — تأكد من تسجيله أولاً', 'error', 5000);
+      return;
+    }
+    if (friendUid === currentUser.uid) {
+      toast('لا يمكن إضافة نفسك!', 'warning');
+      return;
+    }
+
+    // 2) التحقق من عدم الإضافة المسبقة
+    const existingSnap = await get(ref(db, `friends/${currentUser.uid}/${friendUid}`));
+    if (existingSnap.exists()) {
+      toast('هذا الصديق مضاف مسبقاً', 'warning');
+      return;
+    }
+
+    // 3) كتابة العلاقة الثنائية + الإشعار (set منفصلة)
+    await set(ref(db, `friends/${currentUser.uid}/${friendUid}`), {
+      name: friendName,
+      email: email,
+      addedAt: serverTimestamp()
+    });
+    await set(ref(db, `friends/${friendUid}/${currentUser.uid}`), {
+      name: userProfile.name,
+      email: (userProfile.email || '').toLowerCase(),
+      addedAt: serverTimestamp()
+    });
+    await set(ref(db, `notifications/${friendUid}`), {
+      type: 'friend_added',
+      from: currentUser.uid,
+      fromName: userProfile.name,
+      fromEmail: (userProfile.email || '').toLowerCase(),
+      at: serverTimestamp(),
+      read: false
+    });
+
+    // 4) تفريغ الحقل + إشعار
+    emailInput.value = '';
+    toast(`تمت إضافة ${esc(friendName)} بنجاح ✓`, 'success', 3000);
+
+    // 5) التأكد من ظهوره (المستمع الحي سيتكفل، لكن نتحقق)
+    setTimeout(() => {
+      if (!friendsList.some(f => f.uid === friendUid)) {
+        console.warn('friend not visible yet, retrying loadFriends');
+        loadFriends();
+      }
+    }, 1200);
+
+  } catch (err) {
+    console.error('addFriend error:', err);
+    const msg = err?.message || 'خطأ غير معروف';
+    if (msg.toLowerCase().includes('permission')) {
+      toast('رفض Firebase الكتابة — راجع قواعد قاعدة البيانات', 'error', 7000);
+    } else {
+      toast('فشل إضافة الصديق: ' + msg, 'error', 6000);
+    }
+  } finally {
+    if (btn) { btn.innerHTML = originalText; btn.disabled = false; }
+  }
 };
 
 function watchIncomingFriendRequests() {
@@ -1144,29 +1208,25 @@ function watchIncomingFriendRequests() {
     const n = snap.val();
     if (n && !n.read && n.type === 'friend_added') {
       toast(`<b>${esc(n.fromName || 'مستخدم')}</b> أضافك في قائمة أصدقائه<br><span style="font-size:11px;color:#94a3b8;">يمكنكما الآن تبادل المواقع</span>`, 'info', 6000);
-      loadFriends();
-      setTimeout(() => { update(ref(db, `notifications/${currentUser.uid}`), { read: true }).catch(() => {}); }, 1000);
+      setTimeout(() => {
+        update(ref(db, `notifications/${currentUser.uid}`), { read: true }).catch(() => {});
+      }, 800);
     }
   });
 }
 
-// ✅ FIX: إصلاح كامل لحذف الصديق
+// ================= حذف صديق =================
 window.removeFriend = async (uid) => {
   if (!confirm('إزالة هذا الصديق؟')) return;
 
-  // 1) إلغاء المستمعين أولاً
   unsubscribeFriend(uid);
-
-  // 2) إزالة من القائمة المحلية
   friendsList = friendsList.filter(f => f.uid !== uid);
 
-  // 3) حذف العلاقة من Firebase (ثنائي الاتجاه)
   const updates = {};
   updates[`friends/${currentUser.uid}/${uid}`] = null;
   updates[`friends/${uid}/${currentUser.uid}`] = null;
   try { await update(ref(db), updates); } catch(e){ console.warn('removeFriend update error:', e); }
 
-  // 4) تنظيف كل الطبقات والحالة
   if (friendMarkers[uid]) { map.removeLayer(friendMarkers[uid]); delete friendMarkers[uid]; }
   if (friendOfflineMarkers[uid]) { map.removeLayer(friendOfflineMarkers[uid]); delete friendOfflineMarkers[uid]; }
   if (friendAccuracyCircles[uid]) { map.removeLayer(friendAccuracyCircles[uid]); delete friendAccuracyCircles[uid]; }
@@ -1178,25 +1238,19 @@ window.removeFriend = async (uid) => {
   delete friendData[uid];
   delete friendMotionState[uid];
 
-  // 5) إعادة رسم القائمة والإحصائيات
   renderFriendsList();
   updateStats();
   toast('تم إزالة الصديق', 'success', 2000);
 };
 
-// ✅ FIX: إصلاح كامل لكتم الصديق
+// ================= كتم صديق =================
 window.toggleMuteFriend = (uid, ev) => {
   if (ev) ev.stopPropagation();
 
   if (mutedFriends.has(uid)) {
-    // إلغاء الكتم
     mutedFriends.delete(uid);
     localStorage.setItem('gps_muted', JSON.stringify([...mutedFriends]));
-
-    // إعادة الاشتراك (subscribeToFriendsData يتجاهل المكرر)
     subscribeToFriendsData();
-
-    // إعادة رسم العلامة/المسار من البيانات المخزنة
     const d = friendData[uid];
     if (d && d.lat != null) {
       if (d.online) {
@@ -1207,15 +1261,11 @@ window.toggleMuteFriend = (uid, ev) => {
         placeOfflineFriendDot(uid, d.name, d.lat, d.lng, d.lastSeen);
       }
     }
-    // إعادة رسم المسار إن وُجد
     redrawFriendTrail(uid);
-
     toast('تم إلغاء الكتم', 'info', 1500);
   } else {
-    // كتم: إلغاء المستمعين + حذف كل الطبقات
     mutedFriends.add(uid);
     localStorage.setItem('gps_muted', JSON.stringify([...mutedFriends]));
-
     unsubscribeFriend(uid);
     if (friendMarkers[uid]) { map.removeLayer(friendMarkers[uid]); delete friendMarkers[uid]; }
     if (friendOfflineMarkers[uid]) { map.removeLayer(friendOfflineMarkers[uid]); delete friendOfflineMarkers[uid]; }
@@ -1228,11 +1278,9 @@ window.toggleMuteFriend = (uid, ev) => {
     }
     toast('تم كتم الصديق', 'info', 1500);
   }
-
   scheduleFriendListRender();
 };
 
-// ✅ FIX: إعادة رسم مسار صديق من النقاط المخزنة
 function redrawFriendTrail(uid) {
   if (mutedFriends.has(uid) || !isFriendStillExists(uid)) return;
   const points = friendTrailPoints[uid];
@@ -1249,23 +1297,45 @@ function redrawFriendTrail(uid) {
   }
 }
 
-async function loadFriends() {
-  // ✅ FIX: إلغاء كل مستمعي الأصدقاء قبل إعادة التحميل
+// ================= تحميل الأصدقاء (باستخدام onValue) =================
+function loadFriends() {
   unsubscribeAllFriends();
-  const snap = await get(ref(db, `friends/${currentUser.uid}`));
-  friendsList = [];
-  if (snap.exists()) snap.forEach(c => friendsList.push({ uid: c.key, ...c.val() }));
-  renderFriendsList(); updateStats(); subscribeToFriendsData();
+  if (friendsListUnsub) { try { friendsListUnsub(); } catch(e){} friendsListUnsub = null; }
+
+  friendsListUnsub = onValue(ref(db, `friends/${currentUser.uid}`), (snap) => {
+    friendsList = [];
+    if (snap.exists()) snap.forEach(c => friendsList.push({ uid: c.key, ...c.val() }));
+
+    // إلغاء مستمعي الأصدقاء المحذوفين
+    Object.keys(friendUnsubsMap).forEach(uid => {
+      if (!friendsList.some(f => f.uid === uid)) {
+        unsubscribeFriend(uid);
+        if (friendMarkers[uid]) { map.removeLayer(friendMarkers[uid]); delete friendMarkers[uid]; }
+        if (friendOfflineMarkers[uid]) { map.removeLayer(friendOfflineMarkers[uid]); delete friendOfflineMarkers[uid]; }
+        if (friendAccuracyCircles[uid]) { map.removeLayer(friendAccuracyCircles[uid]); delete friendAccuracyCircles[uid]; }
+        if (friendTrails[uid]) { map.removeLayer(friendTrails[uid]); delete friendTrails[uid]; }
+        delete friendTrailPoints[uid];
+        delete friendData[uid];
+        delete friendMotionState[uid];
+      }
+    });
+
+    renderFriendsList();
+    updateStats();
+    subscribeToFriendsData();
+  }, (err) => {
+    console.error('friends listener error:', err);
+    if (String(err?.message || '').toLowerCase().includes('permission')) {
+      toast('لا يمكن قراءة قائمة الأصدقاء — راجع قواعد Firebase', 'error', 6000);
+    }
+  });
 }
 
 function subscribeToFriendsData() {
   friendsList.forEach(friend => {
-    // ✅ FIX: تجنّب الاشتراك المكرر
     if (friendUnsubsMap[friend.uid]) return;
 
-    // --- مستمع الموقع ---
     const locUnsub = onValue(ref(db, `locations/${friend.uid}`), (snap) => {
-      // ✅ FIX: حماية من الصديق المحذوف/المكتوم
       if (!isFriendStillExists(friend.uid) || mutedFriends.has(friend.uid)) return;
       if (snap.exists()) {
         const data = snap.val();
@@ -1290,11 +1360,9 @@ function subscribeToFriendsData() {
         if (friendAccuracyCircles[friend.uid]) { map.removeLayer(friendAccuracyCircles[friend.uid]); delete friendAccuracyCircles[friend.uid]; }
       }
       scheduleFriendListRender(); updateStats();
-    });
+    }, (err) => { console.warn('loc listener error:', friend.uid, err); });
 
-    // --- مستمع الحالة ---
     const statusUnsub = onValue(ref(db, `status/${friend.uid}`), (snap) => {
-      // ✅ FIX: حماية
       if (!isFriendStillExists(friend.uid) || mutedFriends.has(friend.uid)) return;
       const status = snap.exists() ? snap.val() : { online: false };
       if (friendData[friend.uid]) {
@@ -1311,11 +1379,9 @@ function subscribeToFriendsData() {
         if (friendMotionState[friend.uid]) friendMotionState[friend.uid].dirty = true;
         scheduleFriendListRender(); updateStats();
       }
-    });
+    }, (err) => { console.warn('status listener error:', friend.uid, err); });
 
-    // --- مستمع المسار ---
     const trailUnsub = onValue(ref(db, `trails/${friend.uid}`), (snap) => {
-      // ✅ FIX: حماية
       if (!isFriendStillExists(friend.uid) || mutedFriends.has(friend.uid)) return;
       if (!snap.exists()) {
         friendTrailPoints[friend.uid] = [];
@@ -1342,9 +1408,8 @@ function subscribeToFriendsData() {
         friendTrails[friend.uid].setLatLngs(latlngs);
         friendTrails[friend.uid].setStyle({ dashArray });
       }
-    });
+    }, (err) => { console.warn('trail listener error:', friend.uid, err); });
 
-    // ✅ FIX: تخزين المستمعين لكل صديق على حدة
     friendUnsubsMap[friend.uid] = [locUnsub, statusUnsub, trailUnsub];
   });
 }
@@ -1359,7 +1424,7 @@ function sendNotification(title, body) {
 function notifyFriendOnline(name) { sendNotification(`${esc(name)} متصل الآن`, 'بدأ بمشاركة موقعه'); }
 function notifyFriendMoved(name, dist) { sendNotification(`${esc(name)} يتحرك`, `تحرّك ${Math.round(dist)} متر`); }
 
-// ================= دوال مساعدة للواجهة =================
+// ================= الإحصائيات والقائمة =================
 function updateStats() {
   const total = friendsList.length;
   let online = 0;
@@ -1447,7 +1512,6 @@ function startRoute(fromLat, fromLng, toLat, toLng) {
   routingPanelVisible = true;
 }
 
-// ✅ FIX: إكمال clearRoute المقطوعة
 window.clearRoute = () => {
   if (routingControl) { map.removeControl(routingControl); routingControl = null; }
   document.getElementById('routeInfo').innerHTML = '';
@@ -1455,9 +1519,10 @@ window.clearRoute = () => {
   routingPanelVisible = false;
 };
 
-// ================= أوامر التنظيف =================
+// ================= التنظيف =================
 function cleanup() {
   unsubscribeAllFriends();
+  if (friendsListUnsub) { try { friendsListUnsub(); } catch(e){} friendsListUnsub = null; }
   if (presenceUnsub) { try { presenceUnsub(); } catch(e){} presenceUnsub = null; }
   if (watchId) { navigator.geolocation.clearWatch(watchId); watchId = null; }
   Object.keys(friendMarkers).forEach(k => { map.removeLayer(friendMarkers[k]); });
@@ -1469,10 +1534,7 @@ function cleanup() {
   friendsList = [];
 }
 
-// ================= دوال إضافية (بحسب الملف الأصلي) =================
-// ملاحظة: الدوال التالية كانت في الملف الأصلي لكن لم تُعرض في المقتطف.
-// إن وُجدت في ملفك الأصلي فأبقها كما هي؛ وإلا فهذه نسخ مبسطة تعمل.
-
+// ================= دوال مساعدة =================
 window.goToMyLocation = () => {
   if (myLocation) map.setView([myLocation.lat, myLocation.lng], Math.max(map.getZoom(), 15), { animate: true });
   else toast('لم يتم تحديد موقعك بعد', 'warning');
@@ -1556,7 +1618,6 @@ window.toggleFullscreen = () => {
   else document.exitFullscreen?.().catch(()=>{});
 };
 
-// ================= أماكن مفضلة =================
 window.saveCurrentPlace = () => {
   const name = document.getElementById('placeName').value.trim();
   if (!name) return toast('أدخل اسم المكان', 'warning');
@@ -1588,11 +1649,9 @@ window.deletePlace = (id) => {
   renderPlaces();
 };
 
-// ================= بحث عن وجهة =================
 window.searchDestination = async () => {
   const q = document.getElementById('destSearch').value.trim();
   if (!q) return toast('أدخل وجهة', 'warning');
-  // محاولة تفسير الإحداثيات
   const m = q.match(/^(-?\d+(\.\d+)?)\s*[, ]\s*(-?\d+(\.\d+)?)$/);
   if (m) {
     const lat = parseFloat(m[1]), lng = parseFloat(m[3]);
@@ -1600,7 +1659,6 @@ window.searchDestination = async () => {
     startRoute(myLocation.lat, myLocation.lng, lat, lng);
     return;
   }
-  // بحث بالاسم عبر Nominatim
   try {
     const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}&limit=1`);
     const arr = await res.json();
@@ -1613,7 +1671,6 @@ window.searchDestination = async () => {
   }
 };
 
-// ================= قائمة الشريط الجانبي =================
 document.getElementById('toggleSidebar').addEventListener('click', () => {
   const sb = document.getElementById('sidebar');
   const btn = document.getElementById('toggleSidebar');
@@ -1621,7 +1678,6 @@ document.getElementById('toggleSidebar').addEventListener('click', () => {
   btn.classList.toggle('collapsed');
 });
 
-// ================= اختصارات لوحة المفاتيح =================
 document.addEventListener('keydown', (e) => {
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
   const k = e.key.toLowerCase();
@@ -1631,7 +1687,6 @@ document.addEventListener('keydown', (e) => {
   else if (k === 'f') toggleFullscreen();
 });
 
-// ================= تفعيل زر دوائر الدقة عند الإقلاع =================
 if (showAccuracyCircles) document.getElementById('accuracyBtn').classList.add('active');
 
 </script>
