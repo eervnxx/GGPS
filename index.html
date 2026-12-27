@@ -177,7 +177,6 @@ input::placeholder { color: var(--text-4); font-weight: 400; }
 .compass-speed { font-size: 11px; color: var(--text-2); margin-top: 6px; font-family: 'SF Mono', monospace; font-weight: 600; }
 .compass-heading { font-size: 10px; color: var(--blue-400); font-weight: 600; }
 
-/* ✅ شريط المسار الصغير (لا يعيق الخريطة) */
 .routing-panel {
   position: absolute;
   bottom: 14px; bottom: max(14px, env(safe-area-inset-bottom));
@@ -226,7 +225,6 @@ input::placeholder { color: var(--text-4); font-weight: 400; }
 .routing-panel .rp-info b { color: var(--blue-400); font-size: 13px; }
 .routing-panel .rp-info .rp-sep { color: var(--text-5); }
 
-/* ✅ قائمة خيارات المسار المتعددة */
 .route-options {
   position: absolute;
   bottom: 64px; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 50px);
@@ -414,7 +412,6 @@ input::placeholder { color: var(--text-4); font-weight: 400; }
   .toast { min-width: auto; width: auto; font-size: 12px; padding: 10px 14px; }
   .measure-banner { left: 10px; right: 10px; transform: none; top: calc(max(10px, env(safe-area-inset-top)) + 54px); font-size: 12px; padding: 8px 12px; }
 
-  /* ✅ الشريط الصغير على الجوال */
   .routing-panel { bottom: 10px; bottom: max(10px, env(safe-area-inset-bottom)); padding: 5px; gap: 4px; }
   .routing-panel .rp-btn { width: 40px; height: 40px; }
   .routing-panel .rp-info { font-size: 11px; max-width: 140px; padding: 0 6px; }
@@ -578,10 +575,8 @@ input::placeholder { color: var(--text-4); font-weight: 400; }
   </div>
 </div>
 
-<!-- ✅ قائمة خيارات المسار المتعددة -->
 <div class="route-options hidden" id="routeOptions"></div>
 
-<!-- ✅ شريط المسار الصغير -->
 <div class="routing-panel hidden" id="routingPanel">
   <button class="rp-btn" id="rpOptionsBtn" onclick="toggleRouteOptions()" title="خيارات المسار">
     <svg><use href="#i-route"/></svg>
@@ -753,7 +748,6 @@ let mySpeed = 0, myHeading = 0;
 let presenceUnsub = null;
 let routingPanelVisible = false;
 
-// ✅ حالة المسار
 let routeAlternatives = [];
 let routeActiveIndex = 0;
 let routeOptionsVisible = false;
@@ -927,7 +921,11 @@ let renderPending = false;
 function scheduleFriendListRender() {
   if (renderPending) return;
   renderPending = true;
-  requestAnimationFrame(() => { renderFriendsList(); renderPending = false; });
+  requestAnimationFrame(() => {
+    try { renderFriendsList(); }
+    catch (e) { console.error('renderFriendsList error:', e); }
+    finally { renderPending = false; }
+  });
 }
 function buildFriendPopup(d, uid) {
   const st = friendMotionState[uid] || { mode: 'still', speed: 0, heading: 0 };
@@ -1230,7 +1228,7 @@ function updateCompass() {
   if (headEl) headEl.textContent = `${Math.round(myHeading || 0)}°`;
 }
 
-// ================= إضافة صديق =================
+// ================= إضافة صديق (محسّنة بالكامل) =================
 window.addFriend = async () => {
   const emailInput = document.getElementById('friendEmail');
   const email = emailInput.value.trim().toLowerCase();
@@ -1243,6 +1241,7 @@ window.addFriend = async () => {
   if (btn) { btn.innerHTML = '<div class="spinner"></div>'; btn.disabled = true; }
 
   try {
+    console.log('[addFriend] searching for:', email);
     const usersSnap = await get(ref(db, 'users'));
     if (!usersSnap.exists()) {
       toast('لا يوجد مستخدمون مسجّلون بعد', 'warning');
@@ -1257,6 +1256,8 @@ window.addFriend = async () => {
         friendName = u.name || 'مستخدم';
       }
     });
+
+    console.log('[addFriend] found friendUid:', friendUid, 'name:', friendName);
 
     if (!friendUid) {
       toast('لا يوجد مستخدم بهذا البريد — تأكد من تسجيله أولاً', 'error', 5000);
@@ -1273,17 +1274,23 @@ window.addFriend = async () => {
       return;
     }
 
+    console.log('[addFriend] writing friendship...');
     await set(ref(db, `friends/${currentUser.uid}/${friendUid}`), {
       name: friendName,
       email: email,
       addedAt: serverTimestamp()
     });
+    console.log('[addFriend] wrote my side');
+
     await set(ref(db, `friends/${friendUid}/${currentUser.uid}`), {
       name: userProfile.name,
       email: (userProfile.email || '').toLowerCase(),
       addedAt: serverTimestamp()
     });
-    await set(ref(db, `notifications/${friendUid}`), {
+    console.log('[addFriend] wrote friend side');
+
+    // ✅ push بدل set — لا يستبدل الإشعارات القديمة
+    await push(ref(db, `notifications/${friendUid}`), {
       type: 'friend_added',
       from: currentUser.uid,
       fromName: userProfile.name,
@@ -1291,19 +1298,13 @@ window.addFriend = async () => {
       at: serverTimestamp(),
       read: false
     });
+    console.log('[addFriend] pushed notification');
 
     emailInput.value = '';
     toast(`تمت إضافة ${esc(friendName)} بنجاح ✓`, 'success', 3000);
 
-    setTimeout(() => {
-      if (!friendsList.some(f => f.uid === friendUid)) {
-        console.warn('friend not visible yet, retrying loadFriends');
-        loadFriends();
-      }
-    }, 1200);
-
   } catch (err) {
-    console.error('addFriend error:', err);
+    console.error('[addFriend] ERROR:', err);
     const msg = err?.message || 'خطأ غير معروف';
     if (msg.toLowerCase().includes('permission')) {
       toast('رفض Firebase الكتابة — راجع قواعد قاعدة البيانات', 'error', 7000);
@@ -1320,13 +1321,13 @@ function watchIncomingFriendRequests() {
   const notifRef = ref(db, `notifications/${currentUser.uid}`);
   onValue(notifRef, (snap) => {
     if (!snap.exists()) return;
-    const n = snap.val();
-    if (n && !n.read && n.type === 'friend_added') {
-      toast(`<b>${esc(n.fromName || 'مستخدم')}</b> أضافك في قائمة أصدقائه<br><span style="font-size:11px;color:#94a3b8;">يمكنكما الآن تبادل المواقع</span>`, 'info', 6000);
-      setTimeout(() => {
-        update(ref(db, `notifications/${currentUser.uid}`), { read: true }).catch(() => {});
-      }, 800);
-    }
+    snap.forEach(child => {
+      const n = child.val();
+      if (n && !n.read && n.type === 'friend_added') {
+        toast(`<b>${esc(n.fromName || 'مستخدم')}</b> أضافك في قائمة أصدقائه<br><span style="font-size:11px;color:#94a3b8;">يمكنكما الآن تبادل المواقع</span>`, 'info', 6000);
+        update(ref(db, `notifications/${currentUser.uid}/${child.key}`), { read: true }).catch(() => {});
+      }
+    });
   });
 }
 
@@ -1412,17 +1413,20 @@ function redrawFriendTrail(uid) {
   }
 }
 
-// ================= تحميل الأصدقاء =================
+// ================= تحميل الأصدقاء (محسّن لدعم متعدد) =================
 function loadFriends() {
-  unsubscribeAllFriends();
   if (friendsListUnsub) { try { friendsListUnsub(); } catch(e){} friendsListUnsub = null; }
 
   friendsListUnsub = onValue(ref(db, `friends/${currentUser.uid}`), (snap) => {
-    friendsList = [];
-    if (snap.exists()) snap.forEach(c => friendsList.push({ uid: c.key, ...c.val() }));
+    const newList = [];
+    if (snap.exists()) snap.forEach(c => newList.push({ uid: c.key, ...c.val() }));
 
+    console.log('[friends] list updated, count:', newList.length);
+
+    // ✅ اكتشف المحذوفين فقط
+    const newUids = new Set(newList.map(f => f.uid));
     Object.keys(friendUnsubsMap).forEach(uid => {
-      if (!friendsList.some(f => f.uid === uid)) {
+      if (!newUids.has(uid)) {
         unsubscribeFriend(uid);
         if (friendMarkers[uid]) { map.removeLayer(friendMarkers[uid]); delete friendMarkers[uid]; }
         if (friendOfflineMarkers[uid]) { map.removeLayer(friendOfflineMarkers[uid]); delete friendOfflineMarkers[uid]; }
@@ -1434,8 +1438,11 @@ function loadFriends() {
       }
     });
 
+    friendsList = newList;
     renderFriendsList();
     updateStats();
+
+    // ✅ اشترك فقط في الأصدقاء الجدد
     subscribeToFriendsData();
   }, (err) => {
     console.error('friends listener error:', err);
@@ -1448,6 +1455,8 @@ function loadFriends() {
 function subscribeToFriendsData() {
   friendsList.forEach(friend => {
     if (friendUnsubsMap[friend.uid]) return;
+
+    console.log('[subscribe] subscribing to friend:', friend.uid, friend.name);
 
     const locUnsub = onValue(ref(db, `locations/${friend.uid}`), (snap) => {
       if (!isFriendStillExists(friend.uid) || mutedFriends.has(friend.uid)) return;
@@ -1658,9 +1667,7 @@ function renderRouteOptions() {
     const isFastest = i === 0;
     const isActive = i === routeActiveIndex;
     let label = `المسار ${i + 1}`;
-    try {
-      if (r.name) label = r.name;
-    } catch(e) {}
+    try { if (r.name) label = r.name; } catch(e) {}
     return `
       <div class="route-option ${isActive ? 'active' : ''}" onclick="selectRoute(${i})">
         <div class="ro-badge">${i + 1}</div>
@@ -1696,7 +1703,6 @@ function applyActiveRoute() {
     info.innerHTML = `<b>${mins} د</b><span class="rp-sep">·</span><b>${dist} كم</b>`;
   }
 
-  // رسم المسار المختار كخط أزرق
   if (routeLineRef) { map.removeLayer(routeLineRef); routeLineRef = null; }
   if (r.coordinates && r.coordinates.length) {
     routeLineRef = L.polyline(r.coordinates, {
